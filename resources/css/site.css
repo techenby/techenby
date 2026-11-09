@@ -259,3 +259,37 @@ html[data-lightbox-morph="open"]::view-transition-old(lightbox-photo),
 html[data-lightbox-morph="close"]::view-transition-new(lightbox-photo) {
     display: none;
 }
+
+/*
+Lightbox pull-to-close (resources/js/lightbox.js). While a finger drags the photo,
+--lightbox-pull-progress runs 0 → 1 and everything follows it with no transition;
+a pull let go short of closing settles back with one.
+*/
+.lightbox-dialog [data-flux-carousel-track] {
+    /* Sideways swipes stay native scrolling; vertical drags come to the script. Pinch still zooms the page. */
+    touch-action: pan-x pinch-zoom;
+}
+
+.lightbox-dialog[data-page-zoomed] [data-flux-carousel-track] {
+    touch-action: auto;
+}
+
+[data-flux-modal] > dialog.lightbox-dialog:is([data-pulling], [data-pull-settling])::backdrop {
+    opacity: calc(1 - var(--lightbox-pull-progress, 0) * 0.85);
+}
+
+.lightbox-dialog [data-lightbox-chrome] {
+    opacity: calc(1 - var(--lightbox-pull-progress, 0) * 3);
+}
+
+[data-flux-modal] > dialog.lightbox-dialog[data-pulling]::backdrop,
+.lightbox-dialog[data-pulling] :is([data-lightbox-chrome], [data-lightbox-image]) {
+    transition: none;
+}
+
+[data-flux-modal] > dialog.lightbox-dialog[data-pull-settling]::backdrop,
+.lightbox-dialog[data-pull-settling] :is([data-lightbox-chrome], [data-lightbox-image]) {
+    transition-property: opacity, transform;
+    transition-duration: 250ms;
+    transition-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
+}

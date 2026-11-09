@@ -3,7 +3,17 @@ const MORPH_NAME = 'lightbox-photo'
 // How long a click may wait on the full photo before opening without the morph.
 const DECODE_WAIT_MS = 250
 
-const prefersReducedMotion = () => document.documentElement.classList.contains('reduce-motion')
+// Pull-to-close: how far a finger moves before it counts as a pull, and how far
+// (or how fast, in px per ms) a released pull has to go to close the lightbox.
+const PULL_START_PX = 10
+const PULL_CLOSE_PX = 120
+const PULL_CLOSE_VELOCITY = 0.5
+const PULL_SETTLE_MS = 250
+
+// A swipe between photos keeps scrolling after the finger lifts; don't let a pull start mid-fling.
+const SCROLL_SETTLE_MS = 100
+
+const prefersReducedMotion =() => document.documentElement.classList.contains('reduce-motion')
 
 const canMorph = () => typeof document.startViewTransition === 'function' && !prefersReducedMotion()
 
@@ -53,6 +63,164 @@ const morph = (direction, from, to, focus, update) => {
         delete root.dataset.lightboxMorph
         root.style.removeProperty('--lightbox-focus')
     })
+}
+
+const isPageZoomed = () => (window.visualViewport?.scale ?? 1) > 1.01
+
+/**
+ * Drag a photo down on touch to close the lightbox, like a phone's photos app.
+ * The photo follows the finger and shrinks while the backdrop and chrome fade
+ * (styled from --lightbox-pull-progress, 0 → 1, in site.css).
+ */
+const setupPullToClose = ({ dialog, track, images, currentIndex, close }) => {
+    let pull = null
+    let lastScrollAt = 0
+    let lastPullEndedAt = 0
+
+    const isScrolling = () => performance.now() - lastScrollAt < SCROLL_SETTLE_MS
+
+    const syncPageZoom = () => dialog.toggleAttribute('data-page-zoomed', isPageZoomed())
+
+    const render = (dx, dy) => {
+        const progress = Math.min(Math.max(dy, 0) / (window.innerHeight / 2), 1)
+
+        // Pulling up instead of down gives a little, but resists.
+        const offsetY = dy > 0 ? dy : dy / 4
+
+        dialog.style.setProperty('--lightbox-pull-progress', progress)
+        pull.image.style.transform = `translate(${dx}px, ${offsetY}px) scale(${1 - progress * 0.3})`
+    }
+
+    const settle = () => {
+        const { image } = pull
+
+        pull = null
+        dialog.removeAttribute('data-pulling')
+        dialog.setAttribute('data-pull-settling', '')
+        dialog.style.setProperty('--lightbox-pull-progress', 0)
+        image.style.transform = ''
+
+        setTimeout(() => dialog.removeAttribute('data-pull-settling'), PULL_SETTLE_MS)
+    }
+
+    const reset = () => {
+        pull = null
+        dialog.removeAttribute('data-pulling')
+        dialog.removeAttribute('data-pull-settling')
+        dialog.style.removeProperty('--lightbox-pull-progress')
+        images.forEach((image) => {
+            image.style.transform = ''
+        })
+    }
+
+    track.addEventListener('scroll', () => {
+        lastScrollAt = performance.now()
+    }, { passive: true })
+
+    track.addEventListener('pointerdown', (event) => {
+        if (event.pointerType !== 'touch' || !event.isPrimary || pull || !dialog.open) {
+            return
+        }
+
+        if (event.target.closest('button, a') || isPageZoomed() || isScrolling()) {
+            return
+        }
+
+        pull = {
+            pointerId: event.pointerId,
+            image: images[currentIndex()],
+            startX: event.clientX,
+            startY: event.clientY,
+            lastY: event.clientY,
+            lastAt: event.timeStamp,
+            dy: 0,
+            velocity: 0,
+            isActive: false,
+        }
+    })
+
+    track.addEventListener('pointermove', (event) => {
+        if (!pull || event.pointerId !== pull.pointerId) {
+            return
+        }
+
+        const dx = event.clientX - pull.startX
+        const dy = event.clientY - pull.startY
+
+        if (!pull.isActive) {
+            if (Math.hypot(dx, dy) < PULL_START_PX) {
+                return
+            }
+
+            // Sideways (or upward) means a swipe between photos: leave it to the carousel.
+            if (dy <= 0 || Math.abs(dx) > dy || isScrolling()) {
+                pull = null
+
+                return
+            }
+
+            pull.isActive = true
+            dialog.removeAttribute('data-pull-settling')
+            dialog.setAttribute('data-pulling', '')
+        }
+
+        pull.velocity = (event.clientY - pull.lastY) / Math.max(event.timeStamp - pull.lastAt, 1)
+        pull.lastY = event.clientY
+        pull.lastAt = event.timeStamp
+        pull.dy = dy
+
+        render(dx, dy)
+    })
+
+    track.addEventListener('pointerup', (event) => {
+        if (!pull || event.pointerId !== pull.pointerId) {
+            return
+        }
+
+        if (!pull.isActive) {
+            pull = null
+
+            return
+        }
+
+        lastPullEndedAt = performance.now()
+
+        const isFlick = pull.velocity > PULL_CLOSE_VELOCITY && pull.dy > PULL_START_PX * 3
+
+        if (pull.dy > PULL_CLOSE_PX || isFlick) {
+            // Leave the photo where the finger let go, so the close morph flies it home from there.
+            pull = null
+            close()
+        } else {
+            settle()
+        }
+    })
+
+    track.addEventListener('pointercancel', (event) => {
+        if (pull?.pointerId !== event.pointerId) {
+            return
+        }
+
+        if (pull.isActive) {
+            settle()
+        } else {
+            pull = null
+        }
+    })
+
+    // Lifting a finger after a pull can still fire a click, which would close the lightbox via the backdrop.
+    dialog.addEventListener('click', (event) => {
+        if (performance.now() - lastPullEndedAt < 400) {
+            event.preventDefault()
+            event.stopPropagation()
+        }
+    }, true)
+
+    dialog.addEventListener('close', reset)
+
+    // A pinch-zoomed page needs its vertical panning back (see the touch-action rules in site.css).
+    window.visualViewport?.addEventListener('resize', syncPageZoom)
+    syncPageZoom()
 }
 
 export const mountLightbox = (lightbox) => {
@@ -147,6 +315,14 @@ export const mountLightbox = (lightbox) => {
             event.preventDefault()
             close()
         }
+    })
+
+    setupPullToClose({
+        dialog,
+        track: carousel.querySelector('[data-flux-carousel-track]'),
+        images,
+        currentIndex,
+        close,
     })
 
     triggers.forEach((trigger, index) => {

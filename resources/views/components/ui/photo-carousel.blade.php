@@ -57,7 +57,7 @@
         >
             <p aria-live="polite" class="sr-only" x-text="announcement"></p>
 
-            <div class="flex items-center justify-between gap-4 px-4 py-3 sm:px-6">
+            <div class="flex items-center justify-between gap-4 px-4 py-3 sm:px-6" data-lightbox-chrome>
                 <h2 id="{{ $name }}-title" class="mt-0 font-display text-lg font-semibold tracking-tight text-white">{{ $title }}</h2>
 
                 <flux:modal.close>
@@ -77,7 +77,7 @@
                             <div class="relative min-h-0 w-full flex-1" x-on:click.self="$flux.modal('{{ $name }}').close()">
                                 <img src="{{ $photo['full'] }}" alt="" width="{{ $photo['width'] }}" height="{{ $photo['height'] }}" loading="lazy" data-lightbox-image class="absolute inset-0 m-auto h-auto max-h-full w-auto max-w-full rounded-lg">
                             </div>
-                            <figcaption class="max-w-prose text-center text-sm text-pretty text-zinc-300">
+                            <figcaption class="max-w-prose text-center text-sm text-pretty text-zinc-300" data-lightbox-chrome>
                                 @if ($photos->count() > 1)
                                     <span aria-hidden="true" class="font-semibold text-white">{{ $loop->iteration }} of {{ $photos->count() }}</span>
                                     <span aria-hidden="true" class="text-zinc-500">·</span>
