@@ -69,7 +69,7 @@ class Lately
 
     /**
      * @param  list<string>  $blueprints
-     * @return Collection<int, array{id: string, type: string, date: ?Carbon, title: string, url: ?string, summary: ?string, caption: ?string, series: ?string, part: ?int, kind: ?string, note: ?string, minutes: ?int, event: ?string, links: list<array{label: string, url: string}>, photos: list<array{square: string, full: string, width: int, height: int, alt: string}>, models: list<array{url: string, filename: string}>, podcast: ?array{show: string, number: ?int, minutes: ?int, audio: ?string}}>
+     * @return Collection<int, array{id: string, type: string, date: ?Carbon, title: string, url: ?string, summary: ?string, caption: ?string, series: ?string, part: ?int, kind: ?string, note: ?string, minutes: ?int, event: ?string, links: list<array{label: string, url: string}>, photos: list<array{square: string, thumb: string, focus: string, full: string, width: int, height: int, alt: string}>, models: list<array{url: string, filename: string}>, podcast: ?array{show: string, number: ?int, minutes: ?int, audio: ?string}}>
      */
     public function items(array $blueprints, ?int $limit = 5): Collection
     {
@@ -118,7 +118,7 @@ class Lately
 
     /**
      * @param  array{guid: string, title: string, link: ?string, audio: ?string, date: Carbon, number: ?int, minutes: ?int, show: string}  $episode
-     * @return array{id: string, type: string, date: ?Carbon, title: string, url: ?string, summary: ?string, caption: ?string, series: ?string, part: ?int, kind: ?string, note: ?string, minutes: ?int, event: ?string, links: list<array{label: string, url: string}>, photos: list<array{square: string, full: string, width: int, height: int, alt: string}>, models: list<array{url: string, filename: string}>, podcast: ?array{show: string, number: ?int, minutes: ?int, audio: ?string}}
+     * @return array{id: string, type: string, date: ?Carbon, title: string, url: ?string, summary: ?string, caption: ?string, series: ?string, part: ?int, kind: ?string, note: ?string, minutes: ?int, event: ?string, links: list<array{label: string, url: string}>, photos: list<array{square: string, thumb: string, focus: string, full: string, width: int, height: int, alt: string}>, models: list<array{url: string, filename: string}>, podcast: ?array{show: string, number: ?int, minutes: ?int, audio: ?string}}
      */
     public function episode(array $episode): array
     {
@@ -149,7 +149,7 @@ class Lately
     }
 
     /**
-     * @return array{id: string, type: string, date: ?Carbon, title: string, url: ?string, summary: ?string, caption: ?string, series: ?string, part: ?int, kind: ?string, note: ?string, minutes: ?int, event: ?string, links: list<array{label: string, url: string}>, photos: list<array{square: string, full: string, width: int, height: int, alt: string}>, models: list<array{url: string, filename: string}>, podcast: ?array{show: string, number: ?int, minutes: ?int, audio: ?string}}
+     * @return array{id: string, type: string, date: ?Carbon, title: string, url: ?string, summary: ?string, caption: ?string, series: ?string, part: ?int, kind: ?string, note: ?string, minutes: ?int, event: ?string, links: list<array{label: string, url: string}>, photos: list<array{square: string, thumb: string, focus: string, full: string, width: int, height: int, alt: string}>, models: list<array{url: string, filename: string}>, podcast: ?array{show: string, number: ?int, minutes: ?int, audio: ?string}}
      */
     public function item(Entry $entry): array
     {
@@ -196,7 +196,7 @@ class Lately
     }
 
     /**
-     * @return list<array{square: string, full: string, width: int, height: int, alt: string}>
+     * @return list<array{square: string, thumb: string, focus: string, full: string, width: int, height: int, alt: string}>
      */
     public function photos(Entry $entry): array
     {
@@ -205,6 +205,8 @@ class Lately
         return collect($photos instanceof AssetContract ? [$photos] : ($photos?->get() ?? []))
             ->map(fn ($asset) => [
                 'square' => $this->glide($asset, ['width' => 400, 'height' => 400, 'fit' => 'crop_focal']),
+                'thumb' => $this->glide($asset, ['width' => 600]),
+                'focus' => $this->objectPosition($asset),
                 'full' => $this->glide($asset, ['width' => 2000]),
                 'width' => (int) $asset->width(),
                 'height' => (int) $asset->height(),
@@ -344,6 +346,17 @@ class Lately
         }
 
         return Term::find("series::{$slug}")?->title();
+    }
+
+    /**
+     * Turn an asset's focal point ("x-y-zoom") into a CSS object-position, so a
+     * thumbnail cropped with object-fit keeps the same subject as a Glide focal crop.
+     */
+    private function objectPosition(AssetContract $asset): string
+    {
+        [$x, $y] = array_pad(explode('-', (string) $asset->get('focus')), 2, null);
+
+        return is_numeric($x) && is_numeric($y) ? "{$x}% {$y}%" : '50% 50%';
     }
 
     /**

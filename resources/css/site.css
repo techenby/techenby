@@ -221,3 +221,41 @@
         @apply font-semibold text-zinc-800 dark:text-white;
     }
 }
+
+/*
+Lightbox open/close morph (resources/js/lightbox.js). The photo morphs between its
+thumbnail and the lightbox; the rest of the page crossfades underneath.
+*/
+html[data-lightbox-morph] .lightbox-dialog,
+html[data-lightbox-morph] .lightbox-dialog::backdrop {
+    /* Flux's own fade and scale would fight the morph, and would keep a closing dialog painted into the snapshot. */
+    transition: none !important;
+}
+
+html[data-lightbox-morph]::view-transition-group(*),
+html[data-lightbox-morph]::view-transition-old(root),
+html[data-lightbox-morph]::view-transition-new(root) {
+    animation-duration: 350ms;
+    animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+::view-transition-group(lightbox-photo) {
+    border-radius: var(--radius-lg);
+    overflow: clip;
+}
+
+/* No crossfade: one photo cropped to fit the box as it grows or shrinks, like the thumbnail's object-fit. */
+::view-transition-old(lightbox-photo),
+::view-transition-new(lightbox-photo) {
+    height: 100%;
+    object-fit: cover;
+    object-position: var(--lightbox-focus, 50% 50%);
+    animation: none;
+    mix-blend-mode: normal;
+}
+
+/* Show the sharp full-size photo the whole way, rather than the small thumbnail. */
+html[data-lightbox-morph="open"]::view-transition-old(lightbox-photo),
+html[data-lightbox-morph="close"]::view-transition-new(lightbox-photo) {
+    display: none;
+}

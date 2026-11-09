@@ -120,6 +120,12 @@ document.querySelectorAll('[data-avatar-toggle]').forEach((avatarToggle) => {
     })
 })
 
+document.querySelectorAll('[data-lightbox]').forEach(async (lightbox) => {
+    const { mountLightbox } = await import('./lightbox.js')
+
+    mountLightbox(lightbox)
+})
+
 document.querySelectorAll('[data-stl-viewer]').forEach(async (viewer) => {
     const { mountStlViewer } = await import('./stl-viewer.js')
 

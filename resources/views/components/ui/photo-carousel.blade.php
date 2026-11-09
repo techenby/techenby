@@ -4,21 +4,21 @@
     $photos = collect($photos);
 @endphp
 
-<div {{ $attributes }}>
-    <flux:carousel advance="page" arrows:position="overlap" aria-label="Photos of {{ $title }}">
+<div {{ $attributes }} data-lightbox>
+    {{-- The track clips its overflow, so pad it (and pull it back out) to leave room for the thumbs' focus ring. --}}
+    <flux:carousel advance="page" arrows:position="overlap" aria-label="Photos of {{ $title }}" class="-m-1" track:class="p-1 scroll-px-1">
         @foreach ($photos as $photo)
             <flux:carousel.slide :class="$slide">
-                <flux:modal.trigger :$name>
-                    <button
-                        type="button"
-                        aria-haspopup="dialog"
-                        x-on:click="setTimeout(() => document.getElementById('{{ $name }}-{{ $loop->index }}')?.scrollIntoView({ block: 'nearest', inline: 'start', behavior: 'instant' }), 50)"
-                        class="relative block w-full rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-enby-purple"
-                    >
-                        <span class="sr-only">View larger:</span>
-                        <img src="{{ $photo['square'] }}" alt="{{ $photo['alt'] }}" loading="lazy" class="aspect-square w-full rounded-lg object-cover ring-1 ring-zinc-950/10 dark:ring-white/10">
-                    </button>
-                </flux:modal.trigger>
+                {{-- Uncropped thumbs (cropped by CSS instead) share the full photo's aspect ratio, so the open/close morph doesn't reframe mid-flight. --}}
+                <button
+                    type="button"
+                    aria-haspopup="dialog"
+                    data-lightbox-trigger
+                    class="relative block w-full rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-enby-purple"
+                >
+                    <span class="sr-only">View larger:</span>
+                    <img src="{{ $photo['thumb'] }}" alt="{{ $photo['alt'] }}" loading="lazy" style="object-position: {{ $photo['focus'] }}" data-lightbox-thumb data-focus="{{ $photo['focus'] }}" class="aspect-square w-full rounded-lg object-cover ring-1 ring-zinc-950/10 dark:ring-white/10">
+                </button>
             </flux:carousel.slide>
         @endforeach
 
@@ -29,7 +29,7 @@
         @endforeach
     </flux:carousel>
 
-    <flux:modal :$name variant="bare" class="m-0 h-dvh max-h-none w-full max-w-none overflow-hidden p-0 text-white backdrop:bg-zinc-950/95!">
+    <flux:modal :$name variant="bare" class="lightbox-dialog m-0 h-dvh max-h-none w-full max-w-none overflow-hidden p-0 text-white backdrop:bg-zinc-950/95!">
         <div
             class="flex h-full flex-col"
             x-data="{
@@ -65,15 +65,18 @@
                 </flux:modal.close>
             </div>
 
-            <flux:carousel snap="mandatory" aria-label="Photos of {{ $title }}" autofocus tabindex="-1" :arrows="$photos->count() > 1" arrows:class="max-sm:hidden" class="min-h-0 flex-1 outline-none [&>[data-flux-carousel-viewport]]:h-full" track:class="h-full gap-0">
+            <flux:carousel snap="mandatory" aria-label="Photos of {{ $title }}" autofocus tabindex="-1" :arrows="$photos->count() > 1" arrows:class="max-sm:hidden" class="min-h-0 flex-1 outline-none [&>[data-flux-carousel-viewport]]:h-full" track:class="h-full gap-0" data-lightbox-carousel>
                 @foreach ($photos as $photo)
-                    <flux:carousel.slide id="{{ $name }}-{{ $loop->index }}" class="w-full">
+                    <flux:carousel.slide class="w-full" data-lightbox-slide>
                         <figure
                             class="flex h-full flex-col items-center justify-center gap-4 px-4 pb-6 sm:px-16"
                             data-photo-label="Photo {{ $loop->iteration }} of {{ $photos->count() }}: {{ $photo['alt'] }}"
                             x-on:click.self="$flux.modal('{{ $name }}').close()"
                         >
-                            <img src="{{ $photo['full'] }}" alt="" width="{{ $photo['width'] }}" height="{{ $photo['height'] }}" loading="lazy" class="min-h-0 w-auto max-w-full flex-1 rounded-lg object-contain">
+                            {{-- The image box hugs the photo (no letterboxing), so it's an exact target for the morph. --}}
+                            <div class="relative min-h-0 w-full flex-1" x-on:click.self="$flux.modal('{{ $name }}').close()">
+                                <img src="{{ $photo['full'] }}" alt="" width="{{ $photo['width'] }}" height="{{ $photo['height'] }}" loading="lazy" data-lightbox-image class="absolute inset-0 m-auto h-auto max-h-full w-auto max-w-full rounded-lg">
+                            </div>
                             <figcaption class="max-w-prose text-center text-sm text-pretty text-zinc-300">
                                 @if ($photos->count() > 1)
                                     <span aria-hidden="true" class="font-semibold text-white">{{ $loop->iteration }} of {{ $photos->count() }}</span>
