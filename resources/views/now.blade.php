@@ -2,17 +2,12 @@
     use Statamic\Facades\Entry;
 
     $entry = Entry::find($id);
-    $asOf = $entry->augmentedValue('as_of')->value();
     $sections = collect($entry->value('sections') ?? [])->filter(fn (array $section) => filled($section['heading'] ?? null));
 @endphp
 
 <x-layout :$title :social-title="$entry->get('title')" :social-image="app(App\Support\SocialCard::class)->url($entry)" :updated-at="$entry->lastModified()">
     <div class="space-y-12">
-        <x-ui.page-header
-            :heading="$entry->get('title')"
-            :subheading="$entry->get('subheading')"
-            :eyebrow="$asOf ? 'As of '.$asOf->format('F Y').'.' : null"
-        />
+        <x-ui.page-header :heading="$entry->get('title')" :subheading="$entry->get('subheading')" />
 
         @if ($sections->isNotEmpty())
             <dl class="divide-y divide-zinc-950/10 border-t border-zinc-950/10 dark:divide-white/10 dark:border-white/10">

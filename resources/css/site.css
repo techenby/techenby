@@ -166,6 +166,11 @@
         font-variation-settings: 'MONO' 1;
     }
 
+    .article-prose :is([data-tool-calls], [data-session-marker]) {
+        font-family: var(--font-display);
+        font-variation-settings: 'MONO' 1;
+    }
+
     .article-prose :not(pre) > code {
         @apply rounded-md bg-zinc-100 px-1.5 py-0.5 text-[0.875em] text-zinc-800 dark:bg-white/10 dark:text-zinc-100;
     }

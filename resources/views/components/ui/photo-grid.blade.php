@@ -1,14 +1,17 @@
-@props(['photos', 'title', 'name', 'models' => [], 'slide' => 'w-1/3 sm:w-1/4 lg:w-1/5'])
+@props(['photos', 'title', 'name', 'models' => [], 'columns' => 'grid-cols-4', 'limit' => null])
 
 @php
     $photos = collect($photos);
+    $tileCount = $photos->count() + count($models);
+    $shownCount = $limit ? min($limit, $tileCount) : $tileCount;
+    $hiddenCount = $tileCount - $shownCount;
 @endphp
 
 <div {{ $attributes }} data-lightbox>
-    {{-- The track clips its overflow, so pad it (and pull it back out) to leave room for the thumbs' focus ring. --}}
-    <flux:carousel advance="page" arrows:position="overlap" aria-label="Photos of {{ $title }}" class="-m-1" track:class="p-1 scroll-px-1">
+    {{-- Tiles past the limit stay in the page (hidden) so each thumb still lines up with its lightbox slide. --}}
+    <ul role="list" aria-label="Photos of {{ $title }}" class="grid gap-3 {{ $columns }}">
         @foreach ($photos as $photo)
-            <flux:carousel.slide :class="$slide">
+            <li @class(['relative', 'hidden' => $loop->index >= $shownCount])>
                 {{-- Uncropped thumbs (cropped by CSS instead) share the full photo's aspect ratio, so the open/close morph doesn't reframe mid-flight. --}}
                 <button
                     type="button"
@@ -18,16 +21,24 @@
                 >
                     <span class="sr-only">View larger:</span>
                     <img src="{{ $photo['thumb'] }}" alt="{{ $photo['alt'] }}" loading="lazy" style="object-position: {{ $photo['focus'] }}" data-lightbox-thumb data-focus="{{ $photo['focus'] }}" class="aspect-square w-full rounded-lg object-cover ring-1 ring-zinc-950/10 dark:ring-white/10">
+                    @if ($hiddenCount && $loop->iteration === $shownCount)
+                        <x-ui.photo-grid-more :count="$hiddenCount" />
+                    @endif
                 </button>
-            </flux:carousel.slide>
+            </li>
         @endforeach
 
         @foreach ($models as $model)
-            <flux:carousel.slide :class="$slide">
+            @continue($photos->count() + $loop->index >= $shownCount)
+
+            <li class="relative">
                 <x-ui.stl-viewer :$model :$title :several="count($models) > 1" compact />
-            </flux:carousel.slide>
+                @if ($hiddenCount && $photos->count() + $loop->iteration === $shownCount)
+                    <x-ui.photo-grid-more :count="$hiddenCount" />
+                @endif
+            </li>
         @endforeach
-    </flux:carousel>
+    </ul>
 
     <flux:modal :$name variant="bare" class="lightbox-dialog m-0 h-dvh max-h-none w-full max-w-none overflow-hidden p-0 text-white backdrop:bg-zinc-950/95!">
         <div

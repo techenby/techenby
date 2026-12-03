@@ -17,8 +17,8 @@
 
 <li {{ $attributes->class('grid gap-x-6 gap-y-1 py-5 sm:grid-cols-[7rem_minmax(0,1fr)]') }}>
     <div class="flex flex-wrap items-center gap-2 sm:flex-col sm:items-start">
-        <p class="text-sm/5 text-zinc-500 dark:text-zinc-400">
-            <span class="font-semibold text-zinc-700 sm:block dark:text-zinc-200">{{ $item['type'] }}</span>
+        <p class="text-sm/5 text-zinc-600 dark:text-zinc-400">
+            <span class="font-semibold text-zinc-800 sm:block dark:text-zinc-200">{{ $item['type'] }}</span>
             @if ($item['date'])
                 <span aria-hidden="true" class="sm:hidden">·</span>
                 <time datetime="{{ $item['date']->toDateString() }}" class="sm:block">{{ $item['date']->format($dateFormat) }}</time>
@@ -56,7 +56,7 @@
     @else
         <div class="space-y-3">
             @if ($photos->isNotEmpty() || $models)
-                <x-ui.photo-carousel :$photos :$models :title="$item['title']" :name="$modal" />
+                <x-ui.photo-grid :$photos :$models :title="$item['title']" :name="$modal" :limit="4" />
             @endif
 
             <div class="space-y-2">
@@ -93,11 +93,11 @@
                 @endif
 
                 @if ($item['caption'] ?? null)
-                    <div class="max-w-[65ch] space-y-3 text-base text-pretty text-zinc-600 dark:text-zinc-300 [&_a]:font-semibold [&_a]:text-zinc-800 [&_a]:underline [&_a]:decoration-enby-purple [&_a]:decoration-[3px] [&_a]:underline-offset-[5px] dark:[&_a]:text-white">
+                    <div class="max-w-[65ch] space-y-3 text-lg/7.5 text-pretty text-zinc-700 dark:text-zinc-300 [&_a]:font-semibold [&_a]:text-zinc-800 [&_a]:underline [&_a]:decoration-enby-purple [&_a]:decoration-[3px] [&_a]:underline-offset-[5px] dark:[&_a]:text-white">
                         {!! $item['caption'] !!}
                     </div>
                 @elseif ($item['summary'])
-                    <flux:text class="max-w-[65ch] text-base text-pretty text-zinc-600 dark:text-zinc-300">{{ $item['summary'] }}</flux:text>
+                    <flux:text class="max-w-[65ch] text-lg/7.5 text-pretty text-zinc-700 dark:text-zinc-300">{{ $item['summary'] }}</flux:text>
                 @endif
 
                 @if ($item['minutes'] ?? null)

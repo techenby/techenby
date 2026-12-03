@@ -117,6 +117,43 @@ tabs:
                           field:
                             type: video
                             display: Video
+                    callout:
+                      display: Callout
+                      instructions: 'A highlighted note, tip or warning, like the alerts on GitHub.'
+                      fields:
+                        -
+                          handle: kind
+                          field:
+                            type: button_group
+                            display: Type
+                            options:
+                              note: Note
+                              tip: Tip
+                              important: Important
+                              warning: Warning
+                              caution: Caution
+                            default: note
+                            validate:
+                              - required
+                        -
+                          handle: label
+                          field:
+                            type: text
+                            display: Label
+                            instructions: 'Optional. Shown instead of the type name, like "FYI".'
+                        -
+                          handle: text
+                          field:
+                            type: bard
+                            display: Text
+                            buttons:
+                              - bold
+                              - italic
+                              - anchor
+                              - code
+                            remove_empty_nodes: true
+                            validate:
+                              - required
   sidebar:
     display: Sidebar
     sections:

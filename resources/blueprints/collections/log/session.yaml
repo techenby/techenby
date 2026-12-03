@@ -1,0 +1,267 @@
+title: Session
+tabs:
+  main:
+    display: Main
+    sections:
+      -
+        fields:
+          -
+            handle: title
+            field:
+              type: text
+              required: true
+              validate:
+                - required
+          -
+            handle: content
+            field:
+              type: bard
+              display: Content
+              localizable: true
+              buttons:
+                - h2
+                - h3
+                - bold
+                - italic
+                - unorderedlist
+                - orderedlist
+                - removeformat
+                - quote
+                - anchor
+                - image
+                - table
+                - underline
+                - strikethrough
+                - small
+                - superscript
+                - subscript
+                - code
+                - codeblock
+                - horizontalrule
+              container: assets
+              remove_empty_nodes: false
+              sets:
+                fillers:
+                  display: Fillers
+                  sets:
+                    code:
+                      display: Code
+                      instructions: 'A code block with a labelled header.'
+                      fields:
+                        -
+                          handle: language
+                          field:
+                            type: text
+                            display: Language
+                            instructions: 'Shown on the left of the header, like PHP or SwiftUI. Also used for syntax highlighting.'
+                            width: 50
+                        -
+                          handle: note
+                          field:
+                            type: text
+                            display: Note
+                            instructions: 'Optional. Shown on the right of the header, like "the one-line fix".'
+                            width: 50
+                        -
+                          handle: code
+                          field:
+                            type: code
+                            display: Code
+                            mode_selectable: false
+                            validate:
+                              - required
+                    image:
+                      display: Image
+                      fields:
+                        -
+                          handle: image
+                          field:
+                            container: assets
+                            folder: blog
+                            dynamic: slug
+                            max_files: 1
+                            min_files: 1
+                            type: assets
+                            display: Image
+                    gif:
+                      display: GIF
+                      instructions: 'Paste any GIPHY link: the page, the embed or the media URL.'
+                      fields:
+                        -
+                          handle: url
+                          field:
+                            type: text
+                            display: 'GIPHY URL'
+                            validate:
+                              - required
+                              - url
+                        -
+                          handle: alt
+                          field:
+                            type: text
+                            display: 'Alt Text'
+                            instructions: 'Describe what happens in the GIF for people who can''t see it.'
+                            validate:
+                              - required
+                        -
+                          handle: caption
+                          field:
+                            type: text
+                            display: Caption
+                            instructions: 'Optional. Shows as a handwritten note under the GIF.'
+                    video:
+                      display: Video
+                      fields:
+                        -
+                          handle: video
+                          field:
+                            type: video
+                            display: Video
+                    callout:
+                      display: Callout
+                      instructions: 'A highlighted note, tip or warning, like the alerts on GitHub.'
+                      fields:
+                        -
+                          handle: kind
+                          field:
+                            type: button_group
+                            display: Type
+                            options:
+                              note: Note
+                              tip: Tip
+                              important: Important
+                              warning: Warning
+                              caution: Caution
+                            default: note
+                            validate:
+                              - required
+                        -
+                          handle: label
+                          field:
+                            type: text
+                            display: Label
+                            instructions: 'Optional. Shown instead of the type name, like "FYI".'
+                        -
+                          handle: text
+                          field:
+                            type: bard
+                            display: Text
+                            buttons:
+                              - bold
+                              - italic
+                              - anchor
+                              - code
+                            remove_empty_nodes: true
+                            validate:
+                              - required
+                transcript:
+                  display: Transcript
+                  instructions: 'For posts that walk through an AI session, like the Show your work series.'
+                  sets:
+                    prompt:
+                      display: Prompt
+                      instructions: 'Something I typed to the agent, shown as a chat bubble.'
+                      fields:
+                        -
+                          handle: label
+                          field:
+                            type: text
+                            display: Label
+                            instructions: 'Optional. Shown above the bubble instead of "Me", like "I answered".'
+                        -
+                          handle: text
+                          field:
+                            type: textarea
+                            display: Text
+                            instructions: 'Word for word. Line breaks are kept.'
+                            validate:
+                              - required
+                    reply:
+                      display: 'Claude reply'
+                      instructions: 'Something the agent wrote back, in a labelled panel so it reads apart from my own writing.'
+                      fields:
+                        -
+                          handle: label
+                          field:
+                            type: text
+                            display: Label
+                            instructions: 'Optional. Shown instead of "Claude", like "Codex".'
+                        -
+                          handle: text
+                          field:
+                            type: bard
+                            display: Text
+                            buttons:
+                              - h3
+                              - bold
+                              - italic
+                              - unorderedlist
+                              - orderedlist
+                              - quote
+                              - anchor
+                              - table
+                              - code
+                              - codeblock
+                              - horizontalrule
+                            remove_empty_nodes: true
+                            validate:
+                              - required
+                    session_marker:
+                      display: 'Session start or end'
+                      instructions: 'A divider where the transcript starts or stops, so it reads apart from my own notes.'
+                      fields:
+                        -
+                          handle: edge
+                          field:
+                            type: button_group
+                            display: Marks
+                            options:
+                              start: 'Session start'
+                              end: 'Session end'
+                            default: start
+                            validate:
+                              - required
+                        -
+                          handle: note
+                          field:
+                            type: text
+                            display: Note
+                            instructions: 'Optional. Shown after the label, like "Claude Opus 5.5 · 2 prompts".'
+                    tool_calls:
+                      display: 'Tool calls'
+                      instructions: 'What the agent reached for between replies, in a mono font.'
+                      fields:
+                        -
+                          handle: calls
+                          field:
+                            type: list
+                            display: Calls
+                            instructions: 'One per line, like ran "List open PRs".'
+                            validate:
+                              - required
+  sidebar:
+    display: Sidebar
+    sections:
+      -
+        fields:
+          -
+            handle: slug
+            field:
+              type: slug
+              localizable: true
+              validate: 'max:200'
+          -
+            handle: description
+            field:
+              type: textarea
+              display: Description
+              instructions: 'A sentence or two about the post. Used for search results and link previews; aim for about 160 characters.'
+              localizable: true
+          -
+            handle: tags
+            field:
+              taxonomies:
+                - tags
+              type: terms
+              display: Tags
+              localizable: true

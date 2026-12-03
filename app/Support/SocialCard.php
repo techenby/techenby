@@ -16,7 +16,7 @@ class SocialCard
      *
      * @var list<string>
      */
-    public const BLUEPRINTS = ['post', 'tip', 'talk', 'make', 'moment'];
+    public const BLUEPRINTS = ['post', 'session', 'tip', 'talk', 'make', 'moment'];
 
     public const PAGES_COLLECTION = 'pages';
 

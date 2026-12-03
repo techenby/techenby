@@ -23,3 +23,6 @@ preferences:
         - title
         - date
         - status
+        - kind
+        - tags
+      after_save: continue_editing

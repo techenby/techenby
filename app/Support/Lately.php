@@ -26,6 +26,7 @@ class Lately
      */
     public const TYPES = [
         'post' => 'Writing',
+        'session' => 'Session',
         'tip' => 'Tip',
         'make' => 'Make',
         'moment' => 'Moment',
@@ -48,6 +49,7 @@ class Lately
      */
     public const FILTERS = [
         'writing' => ['label' => 'Writing', 'blueprint' => 'post'],
+        'sessions' => ['label' => 'Sessions', 'blueprint' => 'session'],
         'tips' => ['label' => 'Tips', 'blueprint' => 'tip'],
         'episodes' => ['label' => 'Episodes', 'blueprint' => self::EPISODE],
         'makes' => ['label' => 'Makes', 'blueprint' => 'make'],
@@ -256,11 +258,11 @@ class Lately
     }
 
     /**
-     * How long a post takes to read, at the same pace the article page uses.
+     * How long a post or session takes to read, at the same pace the article page uses.
      */
     public function readingMinutes(Entry $entry): ?int
     {
-        if ($entry->blueprint()->handle() !== 'post') {
+        if (! in_array($entry->blueprint()->handle(), ['post', 'session'], true)) {
             return null;
         }
 

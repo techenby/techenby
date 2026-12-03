@@ -34,12 +34,12 @@
                 @endif
             </div>
 
-            <div class="space-y-1 sm:text-right">
+            <div class="space-y-1">
                 <a href="{{ $activeFilter ? route('log.feed.type', $activeFilter, absolute: false) : route('log.feed', absolute: false) }}" class="text-[0.9375rem] font-bold text-zinc-800 underline decoration-enby-purple decoration-3 underline-offset-5 dark:text-white">
                     {{ $activeFilter ? 'Subscribe to '.$filters[$activeFilter]['label'] : 'Subscribe to everything' }}
                 </a>
                 @unless ($activeFilter)
-                    <p class="max-sm:hidden text-[0.8125rem] text-zinc-500 dark:text-zinc-400">or pick a feed per type below</p>
+                    <p class="max-sm:hidden text-[0.8125rem] text-zinc-500 dark:text-zinc-400">Each filter below has its own feed.</p>
                 @endunless
             </div>
         </header>
@@ -64,7 +64,6 @@
                 @endforeach
             </ul>
 
-            <p class="max-sm:hidden text-[0.8125rem] text-zinc-500 dark:text-zinc-400">Each filter has its own RSS feed</p>
         </nav>
 
         @forelse ($months as $month => $monthItems)

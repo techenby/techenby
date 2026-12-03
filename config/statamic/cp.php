@@ -56,7 +56,7 @@ return [
         [
             'type' => 'quick_capture',
             'collection' => 'log',
-            'blueprints' => ['post', 'tip', 'make', 'moment', 'talk'],
+            'blueprints' => ['post', 'session', 'tip', 'make', 'moment', 'talk'],
             'width' => 66,
         ],
         [

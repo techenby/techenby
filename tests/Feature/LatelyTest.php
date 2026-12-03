@@ -26,7 +26,7 @@ class LatelyTest extends TestCase
     }
 
     #[Test]
-    public function the_homepage_shows_recent_posts_and_tips(): void
+    public function the_homepage_lists_recent_posts_and_tips_as_a_short_digest(): void
     {
         Term::make('lately-test-series')->taxonomy('series')->blueprint('series')->data(['title' => 'Lately Test Series'])->save();
 
@@ -46,9 +46,9 @@ class LatelyTest extends TestCase
             ->assertSee('id="lately-heading"', false)
             ->assertSee('Lately test post')
             ->assertSee('href="/log/lately-test-post"', false)
-            ->assertSee('A description written for the homepage.')
-            ->assertSee('Lately Test Series · Part 1')
-            ->assertSee('Lately test tip');
+            ->assertSee('Lately test tip')
+            ->assertDontSee('A description written for the homepage.')
+            ->assertDontSee('Lately Test Series · Part 1');
     }
 
     #[Test]

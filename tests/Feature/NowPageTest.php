@@ -23,7 +23,8 @@ class NowPageTest extends TestCase
 
         $this->get('/now')
             ->assertOk()
-            ->assertSeeInOrder(['As of March 2026.', '<h1', 'Now test', 'A subheading for the now page.'], false)
+            ->assertSeeInOrder(['<h1', 'Now test', 'A subheading for the now page.'], false)
+            ->assertDontSee('As of March 2026.')
             ->assertSeeInOrder(['<dt', 'Test work', '<dd', 'Writing tests.', '<dt', 'Test play', '<dd', 'Playing music.'], false)
             ->assertDontSee('A section without a heading.')
             ->assertSee('last tinkered with');

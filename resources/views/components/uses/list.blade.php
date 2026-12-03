@@ -13,7 +13,7 @@
     <h2 id="uses-list-heading" class="font-display text-2xl font-semibold tracking-tight text-zinc-800 dark:text-white">Everything I use</h2>
 
     <div class="flex gap-4">
-        <flux:input x-model="search" placeholder="looking for something?" aria-label="Search" icon="magnifying-glass" />
+        <flux:input x-model="search" placeholder="Looking for something?" aria-label="Search" icon="magnifying-glass" />
 
         <flux:dropdown>
             <flux:button icon="funnel" icon:variant="outline">Filter</flux:button>
@@ -39,14 +39,16 @@
             <flux:table.rows>
                 <s:collection:uses>
                     <flux:table.row :key="$id" x-show="matches({{ Js::from((string) $title) }}, {{ Js::from((string) ($types?->slug ?? '')) }})">
-                        <flux:table.cell>{{ $title }}</flux:table.cell>
+                        <flux:table.cell variant="strong" class="font-semibold">{{ $title }}</flux:table.cell>
 
                         <flux:table.cell>{{ $types->title }}</flux:table.cell>
 
                         <flux:table.cell>
-                            @foreach ($links as $link)
-                            <flux:button :href="$link->url" variant="ghost" size="sm" inset="top bottom">{{ $link->label }}</flux:button>
-                            @endforeach
+                            <div class="flex flex-wrap gap-x-4 gap-y-1">
+                                @foreach ($links as $link)
+                                    <a href="{{ $link->url }}" class="whitespace-nowrap text-zinc-600 underline decoration-enby-purple decoration-2 underline-offset-4 hover:text-zinc-800 dark:text-zinc-300 dark:hover:text-white">{{ $link->label }}</a>
+                                @endforeach
+                            </div>
                         </flux:table.cell>
                     </flux:table.row>
                 </s:collection:uses>

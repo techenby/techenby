@@ -24,8 +24,8 @@
                     <flux:text class="text-pretty">3D prints, LEGO builds, and whatever else made it off my desk.</flux:text>
                 </li>
                 <li class="py-4">
-                    <p class="font-semibold text-zinc-800 dark:text-white">Nothing else</p>
-                    <flux:text class="text-pretty">Once a week on Friday afternoons, and only what you signed up for. Unsubscribe from any email.</flux:text>
+                    <p class="font-semibold text-zinc-800 dark:text-white">Once a week</p>
+                    <flux:text class="text-pretty">One email on Friday afternoons, and nothing in between.</flux:text>
                 </li>
             </ul>
         </section>

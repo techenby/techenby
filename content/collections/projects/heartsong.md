@@ -12,4 +12,4 @@ updated_by: 2de7d260-84a8-4dfc-9a2e-af5aae989cd3
 updated_at: 1792197630
 ---
 An app to manage a music classroom. 
-Roster/class management, Inventory management, Gradebook, Assessment helpers, Seating Charts
+Roster/class management, inventory management, gradebook, assessment helpers, seating charts

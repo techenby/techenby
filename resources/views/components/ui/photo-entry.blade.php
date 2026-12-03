@@ -18,7 +18,7 @@
 >
     <x-ui.article :$entry :$badge :reading-minutes="0">
         @if ($photos)
-            <x-ui.photo-carousel :$photos :title="$entry->get('title')" :name="'photos-'.$entry->id()" slide="w-1/2 sm:w-1/3" />
+            <x-ui.photo-grid :$photos :title="$entry->get('title')" :name="'photos-'.$entry->id()" columns="grid-cols-2 sm:grid-cols-3" />
         @endif
 
         @if ($note)

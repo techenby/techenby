@@ -32,10 +32,10 @@ class NewsletterPageTest extends TestCase
     }
 
     #[Test]
-    public function the_newsletter_page_is_not_in_the_main_navigation(): void
+    public function the_newsletter_page_is_in_the_main_navigation(): void
     {
         $this->get('/')
             ->assertOk()
-            ->assertDontSee('href="/newsletter"', false);
+            ->assertSee('href="/newsletter"', false);
     }
 }

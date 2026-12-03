@@ -282,7 +282,9 @@ export const mountLightbox = (lightbox) => {
 
         const index = currentIndex()
         const image = images[index]
-        const thumb = thumbs[index]
+
+        // A photo past the grid's limit has a hidden thumb, so land on the last one that's shown (its "+N" tile).
+        const thumb = thumbs[index]?.checkVisibility() ? thumbs[index] : thumbs.findLast((candidate) => candidate.checkVisibility())
 
         if (!canMorph() || !thumb || !isDecoded(image)) {
             closeDialog(...args)

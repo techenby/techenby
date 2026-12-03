@@ -167,6 +167,20 @@ class LogPageTest extends TestCase
     }
 
     #[Test]
+    public function the_sessions_filter_only_shows_sessions_with_their_reading_time(): void
+    {
+        $this->makeEntry('session', 'log-test-session', [
+            'title' => 'Log test session',
+            'content' => [['type' => 'paragraph', 'content' => [['type' => 'text', 'text' => str_repeat('word ', 700)]]]],
+        ], date: Carbon::parse('2026-09-14'));
+
+        $this->get('/log/sessions')
+            ->assertOk()
+            ->assertSeeInOrder(['Session', 'Sep 14', 'Log test session', '4 min read'])
+            ->assertDontSee('Log test post');
+    }
+
+    #[Test]
     public function the_moments_filter_only_shows_moments(): void
     {
         $this->makeEntry('moment', 'log-test-moment', ['title' => 'Log test moment'], date: Carbon::parse('2026-07-21'));
@@ -237,7 +251,7 @@ class LogPageTest extends TestCase
     }
 
     #[Test]
-    public function a_make_with_an_stl_model_shows_a_compact_3d_viewer_in_the_log_and_on_the_homepage(): void
+    public function a_make_with_an_stl_model_shows_a_compact_3d_viewer_in_the_log(): void
     {
         $this->makeEntry('make', 'log-test-make-model-row', [
             'title' => 'Log test make model row',
@@ -246,12 +260,34 @@ class LogPageTest extends TestCase
             'models' => ['makes/test/holder.stl'],
         ]);
 
-        foreach (['/log/makes', '/'] as $uri) {
-            $this->get($uri)
-                ->assertOk()
-                ->assertSeeInOrder(['aria-label="Photos of Log test make model row"', 'alt="A test photo of a finished make."', 'data-stl-compact', 'aria-label="3D model of Log test make model row"', 'Log test make model row'], false)
-                ->assertSee('data-stl-url="/assets/makes/test/holder.stl"', false);
-        }
+        $this->get('/log/makes')
+            ->assertOk()
+            ->assertSeeInOrder(['aria-label="Photos of Log test make model row"', 'alt="A test photo of a finished make."', 'data-stl-compact', 'aria-label="3D model of Log test make model row"', 'Log test make model row'], false)
+            ->assertSee('data-stl-url="/assets/makes/test/holder.stl"', false);
+    }
+
+    #[Test]
+    public function a_log_row_shows_four_photos_and_counts_the_rest_on_the_last_one(): void
+    {
+        $photos = collect(range(1, 6))->map(function (int $number): string {
+            Storage::disk('assets')->putFileAs('makes/test', UploadedFile::fake()->image("photo-{$number}.jpg", 40, 30), "photo-{$number}.jpg");
+            Asset::make()->container('assets')->path("makes/test/photo-{$number}.jpg")->save();
+
+            return "makes/test/photo-{$number}.jpg";
+        })->all();
+
+        $this->makeEntry('make', 'log-test-make-many-photos', [
+            'title' => 'Log test make many photos',
+            'photos' => $photos,
+        ]);
+
+        $response = $this->get('/log/makes')
+            ->assertOk()
+            ->assertSee('+2')
+            ->assertSee('and 2 more');
+
+        $this->assertSame(6, substr_count($response->getContent(), 'data-photo-label='));
+        $this->assertSame(2, substr_count($response->getContent(), '<li class="relative hidden">'));
     }
 
     #[Test]
@@ -327,11 +363,6 @@ class LogPageTest extends TestCase
             ->assertSee('The rest of the caption.');
 
         $this->get('/log/moments')
-            ->assertOk()
-            ->assertSee('A preview written for link cards.')
-            ->assertDontSee('The rest of the caption.');
-
-        $this->get('/')
             ->assertOk()
             ->assertSee('A preview written for link cards.')
             ->assertDontSee('The rest of the caption.');
