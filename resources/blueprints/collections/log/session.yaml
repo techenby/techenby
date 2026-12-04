@@ -163,17 +163,11 @@ tabs:
                       instructions: 'Something I typed to the agent, shown as a chat bubble.'
                       fields:
                         -
-                          handle: label
-                          field:
-                            type: text
-                            display: Label
-                            instructions: 'Optional. Shown above the bubble instead of "Me", like "I answered".'
-                        -
                           handle: text
                           field:
                             type: textarea
                             display: Text
-                            instructions: 'Word for word. Line breaks are kept.'
+                            instructions: 'Word for word. A blank line starts a new paragraph; other line breaks are kept.'
                             validate:
                               - required
                     reply:
@@ -208,7 +202,7 @@ tabs:
                               - required
                     session_marker:
                       display: 'Session start or end'
-                      instructions: 'A divider where the transcript starts or stops, so it reads apart from my own notes.'
+                      instructions: 'Where a session starts or stops. Everything between them sits in one window, and headings like "Prompt 2" start a new turn.'
                       fields:
                         -
                           handle: edge
@@ -226,7 +220,38 @@ tabs:
                           field:
                             type: text
                             display: Note
-                            instructions: 'Optional. Shown after the label, like "Claude Opus 5.5 · 2 prompts".'
+                            instructions: 'Optional. The window''s title, like "Claude Opus 5.5 · 2 prompts".'
+                        -
+                          handle: date
+                          field:
+                            type: date
+                            display: Date
+                            instructions: 'Optional. Shown at the end of the window''s bar. Defaults to the entry''s date.'
+                    update:
+                      display: Update
+                      instructions: 'A dated update added after the post went out. Linked from under the title.'
+                      fields:
+                        -
+                          handle: title
+                          field:
+                            type: text
+                            display: Title
+                            instructions: 'Shown after "Update:", like "Yab folders for each PR".'
+                            validate:
+                              - required
+                        -
+                          handle: short_title
+                          field:
+                            type: text
+                            display: 'Short title'
+                            instructions: 'Optional. Used in "On this page" when the title is too long for one line.'
+                        -
+                          handle: date
+                          field:
+                            type: date
+                            display: Date
+                            validate:
+                              - required
                     tool_calls:
                       display: 'Tool calls'
                       instructions: 'What the agent reached for between replies, in a mono font.'

@@ -41,6 +41,19 @@ class ArticleOutline
     }
 
     /**
+     * Remember a heading a set renders itself, and give back its id. The label is what
+     * "On this page" shows, for a heading too long to sit on one line there.
+     */
+    public function add(string $text, ?string $label = null): string
+    {
+        $id = $this->uniqueId(Str::slug($text) ?: 'section');
+
+        $this->headings[] = ['id' => $id, 'text' => filled($label) ? $label : $text];
+
+        return $id;
+    }
+
+    /**
      * @return list<array{id: string, text: string}>
      */
     public function headings(): array

@@ -5,6 +5,8 @@
     'readingMinutes' => 1,
     'headings' => [],
     'series' => null,
+    'update' => null,
+    'bodyLede' => false,
 ])
 
 @php
@@ -39,12 +41,16 @@
             @if ($readingMinutes)
                 {{ $readingMinutes }} min read
             @endif
+            @if ($update)
+                <span aria-hidden="true">·</span>
+                <a href="#{{ $update['id'] }}" class="font-medium text-enby-purple-text underline decoration-enby-purple decoration-2 underline-offset-4 dark:text-enby-purple-on-dark">Updated @if ($update['date']){{ $update['date']->format('M j, Y') }}: @endif{{ $update['title'] }}</a>
+            @endif
         </p>
     </header>
 
     <div class="grid gap-x-16 xl:grid-cols-[minmax(0,42.5rem)_12.5rem]">
         <div class="min-w-0 space-y-12">
-            <div id="intro" class="article-prose">
+            <div id="intro" @class(['article-prose', 'body-lede' => $bodyLede])>
                 {{ $slot }}
             </div>
 
