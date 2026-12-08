@@ -2,6 +2,8 @@
     use App\Support\ArticleOutline;
     use App\Support\BlogCodeHighlighter;
     use App\Support\BlogSeries;
+    use App\Support\Lately;
+    use App\Support\SessionTranscript;
     use Statamic\Facades\Entry;
     use Statamic\Fields\Value;
     use Statamic\Modifiers\Modify;
@@ -16,7 +18,10 @@
         ->map(fn ($item) => $item['type'] === 'text'
             ? ['set' => null, 'html' => $outline->anchor($highlighter->highlight((string) $item['text']))]
             : ['set' => (string) $item['type'], 'values' => collect($item->all())->map(fn ($value) => $value instanceof Value ? $value->value() : $value)->all()])
-        ->reject(fn (array $block) => $block['set'] === null && trim(strip_tags($block['html'], '<img><hr><table>')) === '');
+        ->reject(fn (array $block) => $block['set'] === null && trim(strip_tags($block['html'], '<img><hr><table>')) === '')
+        ->values();
+
+    $items = app(SessionTranscript::class)->layout($blocks->all(), app(Lately::class)->date($entry));
 
     $readingMinutes = max(1, (int) Modify::value($content->all())->readTime(225)->fetch());
     $series = app(BlogSeries::class)->for($entry);
@@ -37,11 +42,13 @@
         :headings="$outline->headings()"
         :$series
     >
-        @foreach ($blocks as $block)
-            @if ($block['set'] === null)
-                {!! $block['html'] !!}
+        @foreach ($items as $item)
+            @if ($item['set'] === null)
+                {!! $item['html'] !!}
+            @elseif ($item['set'] === 'session_window')
+                <x-blog.session-window :window="$item['values']" />
             @else
-                @includeIf('blog.sets.'.$block['set'], $block['values'])
+                @includeIf('blog.sets.'.$item['set'], $item['values'])
             @endif
         @endforeach
     </x-ui.article>

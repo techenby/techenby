@@ -154,6 +154,142 @@ tabs:
                             remove_empty_nodes: true
                             validate:
                               - required
+                    screens:
+                      display: 'Phone screens'
+                      instructions: 'Screenshots shown one at a time in a phone frame, with back and next buttons. Good for how a screen changed.'
+                      fields:
+                        -
+                          handle: screens
+                          field:
+                            type: grid
+                            display: Screens
+                            mode: stacked
+                            min_rows: 2
+                            add_row: 'Add screen'
+                            fields:
+                              -
+                                handle: image
+                                field:
+                                  container: assets
+                                  folder: blog
+                                  dynamic: slug
+                                  max_files: 1
+                                  min_files: 1
+                                  type: assets
+                                  display: Screenshot
+                                  validate:
+                                    - required
+                              -
+                                handle: alt
+                                field:
+                                  type: text
+                                  display: 'Alt Text'
+                                  instructions: 'What this screen shows, for people who can''t see it.'
+                                  validate:
+                                    - required
+                              -
+                                handle: caption
+                                field:
+                                  type: text
+                                  display: Caption
+                                  instructions: 'Shown under the phone, like "The calendar picker goes".'
+                        -
+                          handle: text
+                          field:
+                            type: bard
+                            display: 'Text beside the phone'
+                            instructions: 'Optional. Sits to the right of the phone on wider screens, and above it on small ones.'
+                            buttons:
+                              - bold
+                              - italic
+                              - anchor
+                              - code
+                            remove_empty_nodes: true
+                transcript:
+                  display: Transcript
+                  instructions: 'For posts that walk through an AI session, like the Show your work series.'
+                  sets:
+                    prompt:
+                      display: Prompt
+                      instructions: 'Something I typed to the agent, shown as a chat bubble.'
+                      fields:
+                        -
+                          handle: text
+                          field:
+                            type: textarea
+                            display: Text
+                            instructions: 'Word for word. A blank line starts a new paragraph; other line breaks are kept.'
+                            validate:
+                              - required
+                    reply:
+                      display: 'Claude reply'
+                      instructions: 'Something the agent wrote back, in a labelled panel so it reads apart from my own writing.'
+                      fields:
+                        -
+                          handle: label
+                          field:
+                            type: text
+                            display: Label
+                            instructions: 'Optional. Shown instead of "Claude", like "Codex".'
+                        -
+                          handle: text
+                          field:
+                            type: bard
+                            display: Text
+                            buttons:
+                              - h3
+                              - bold
+                              - italic
+                              - unorderedlist
+                              - orderedlist
+                              - quote
+                              - anchor
+                              - table
+                              - code
+                              - codeblock
+                              - horizontalrule
+                            remove_empty_nodes: true
+                            validate:
+                              - required
+                    session_marker:
+                      display: 'Session start or end'
+                      instructions: 'Where a session starts or stops. Everything between them sits in one window, and headings like "Prompt 2" start a new turn.'
+                      fields:
+                        -
+                          handle: edge
+                          field:
+                            type: button_group
+                            display: Marks
+                            options:
+                              start: 'Session start'
+                              end: 'Session end'
+                            default: start
+                            validate:
+                              - required
+                        -
+                          handle: note
+                          field:
+                            type: text
+                            display: Note
+                            instructions: 'Optional. The window''s title, like "Claude Opus 5.5 · 2 prompts".'
+                        -
+                          handle: date
+                          field:
+                            type: date
+                            display: Date
+                            instructions: 'Optional. Shown at the end of the window''s bar. Defaults to the entry''s date.'
+                    tool_calls:
+                      display: 'Tool calls'
+                      instructions: 'What the agent reached for between replies, in a mono font.'
+                      fields:
+                        -
+                          handle: calls
+                          field:
+                            type: list
+                            display: Calls
+                            instructions: 'One per line, like ran "List open PRs".'
+                            validate:
+                              - required
   sidebar:
     display: Sidebar
     sections:

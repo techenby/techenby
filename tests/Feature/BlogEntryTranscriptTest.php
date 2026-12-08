@@ -77,6 +77,29 @@ class BlogEntryTranscriptTest extends TestCase
     }
 
     #[Test]
+    public function a_regular_post_shows_a_session_in_a_window_too(): void
+    {
+        $this->makePost([
+            ['type' => 'paragraph', 'content' => [['type' => 'text', 'text' => 'Here is one message.']]],
+            $this->set('session_marker', ['edge' => 'start', 'note' => 'Claude Opus 5.5 · 1 prompt']),
+            $this->set('prompt', ['text' => 'For #136, does NativePHP support drag to reorder?']),
+            $this->set('reply', ['text' => [['type' => 'paragraph', 'content' => [['type' => 'text', 'text' => 'Not yet.']]]]]),
+            $this->set('session_marker', ['edge' => 'end']),
+        ], blueprint: 'post');
+
+        $this->get('/log/transcript-test-post')
+            ->assertOk()
+            ->assertSeeInOrder([
+                '<p>Here is one message.</p>',
+                'data-session-window',
+                'data-chat-prompt',
+                'For #136, does NativePHP support drag to reorder?',
+                'data-chat-reply',
+                '<p>Not yet.</p>',
+            ], false);
+    }
+
+    #[Test]
     public function the_steps_between_a_prompt_and_its_answer_fold_away(): void
     {
         $this->makePost([
@@ -247,11 +270,11 @@ Second paragraph'])->render();
     /**
      * @param  list<array<string, mixed>>  $content
      */
-    private function makePost(array $content): void
+    private function makePost(array $content, string $blueprint = 'session'): void
     {
         $this->post = Entry::make()
             ->collection('log')
-            ->blueprint('session')
+            ->blueprint($blueprint)
             ->slug('transcript-test-post')
             ->date(now()->subMinute())
             ->data(['title' => 'Transcript test post', 'content' => $content]);
