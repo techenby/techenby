@@ -41,15 +41,15 @@
             'mx-auto max-w-60 sm:mx-0' => $hasText,
         ])
     >
-        <div class="w-full overflow-hidden rounded-[2.75rem] border-[6px] border-zinc-900 bg-zinc-900 shadow-lg dark:border-zinc-700">
+        {{-- Screens stack in one cell and hide with visibility, so every one loads up front and stepping never waits on an image. --}}
+        <div class="grid w-full overflow-hidden rounded-[2.75rem] border-[6px] border-zinc-900 bg-zinc-900 shadow-lg dark:border-zinc-700">
             @foreach ($screens as $screen)
                 <img
                     src="{{ $screen['url'] }}"
                     alt="{{ $screen['alt'] }}"
                     loading="lazy"
-                    x-show="current === {{ $loop->index }}"
-                    @unless ($loop->first) style="display: none" @endunless
-                    class="block h-auto w-full rounded-[2.35rem]"
+                    x-bind:class="{ 'invisible': current !== {{ $loop->index }} }"
+                    @class(['col-start-1 row-start-1 block h-auto w-full rounded-[2.35rem]', 'invisible' => ! $loop->first])
                 >
             @endforeach
         </div>
