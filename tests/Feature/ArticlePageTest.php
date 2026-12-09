@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Support\ArticleOutline;
 use App\Support\BlogCodeHighlighter;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Str;
 use PHPUnit\Framework\Attributes\Test;
 use Statamic\Facades\Entry;
 use Statamic\Facades\Term;
@@ -80,9 +81,22 @@ class ArticlePageTest extends TestCase
 
         $this->get('/log/article-test-series-post')
             ->assertOk()
-            ->assertSee('Article Test Series · Part 2')
+            ->assertSeeInOrder(['<article', 'Writing', 'Article Test Series · Part 2', '<h1'], false)
             ->assertSee('A series for the article page.')
             ->assertSeeInOrder(['aria-current="page"', 'Article test series post', 'you are here'], false);
+    }
+
+    #[Test]
+    public function a_session_says_it_is_a_session(): void
+    {
+        $this->makeEntry('session', 'article-test-session', [
+            'title' => 'Article test session',
+            'content' => [$this->paragraph('A session.')],
+        ]);
+
+        $this->get('/log/article-test-session')
+            ->assertOk()
+            ->assertSeeInOrder(['<article', 'Session', '<h1', 'Article test session'], false);
     }
 
     #[Test]
@@ -106,13 +120,16 @@ class ArticlePageTest extends TestCase
             'content' => "Use `afterCreating` sparingly.\n\n```php\nreturn [];\n```",
         ]);
 
-        $this->get('/log/article-test-tip')
+        $response = $this->get('/log/article-test-tip')
             ->assertOk()
             ->assertSeeInOrder(['Tip', 'Article test tip', 'min read'])
             ->assertSee('<code>afterCreating</code>', false)
             ->assertSee('data-language="PHP"', false)
             ->assertDontSee('On this page')
             ->assertDontSee('<meta name="description"', false);
+
+        $header = Str::between($response->getContent(), '<article', '<h1');
+        $this->assertSame(1, substr_count($header, 'data-flux-badge='));
     }
 
     #[Test]
