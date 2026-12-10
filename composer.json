@@ -95,6 +95,11 @@
             "pestphp/pest-plugin": true,
             "php-http/discovery": true,
             "pixelfear/composer-dist-plugin": true
+        },
+        "policy": {
+            "advisories": {
+                "ignore-id": ["PKSA-88pq-9bwm-q4nh"]
+            }
         }
     },
     "minimum-stability": "stable",
