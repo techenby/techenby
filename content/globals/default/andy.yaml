@@ -31,7 +31,7 @@ current_party:
     note: "the day job (it's a good one)"
   -
     id: cp-sunny-Vb3nT8wQz1
-    label: Sunny
+    label: SunnyHome
     url: 'https://sunnyhome.app'
     note: 'runs my life. mostly.'
   -
@@ -41,13 +41,13 @@ current_party:
     note: 'weekly chats w/ Tilly'
   -
     id: cp-onepiece-Rt9sF4cGx0
-    label: Naruto
-    note: 'episode 10'
+    label: Hanna
+    url: 'https://www.imdb.com/title/tt6932244/'
   -
     id: cp-lakeside-Ny6wB1eLu3
     label: 'Lakeside Pride'
     url: 'https://lakesidepride.org/'
-    note: 'next concert Nov. 21st'
+    note: 'next concert Feb. 6th'
   -
     id: cp-dietcoke-Pz8dM7aKs5
     label: 'Diet Coke'
