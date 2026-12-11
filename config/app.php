@@ -123,4 +123,16 @@ return [
         'store' => env('APP_MAINTENANCE_STORE', 'file'),
     ],
 
+    /*
+    |--------------------------------------------------------------------------
+    | Holiday Flare
+    |--------------------------------------------------------------------------
+    |
+    | When enabled, the site strings holiday lights across the top of every
+    | page and puts a Santa hat on the avatar from December 1 to January 5.
+    |
+    */
+
+    'holiday_flare' => (bool) env('HOLIDAY_FLARE', true),
+
 ];

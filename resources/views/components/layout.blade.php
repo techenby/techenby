@@ -73,13 +73,17 @@
 
                 root.toggleAttribute('data-reading-comfort-collapsed', readingComfortCollapsed === 'true');
 
-                const today = new Date();
-                root.toggleAttribute('data-holiday', today.getMonth() === 11 || (today.getMonth() === 0 && today.getDate() <= 5));
+                @if (config('app.holiday_flare'))
+                    const today = new Date();
+                    root.toggleAttribute('data-holiday', today.getMonth() === 11 || (today.getMonth() === 0 && today.getDate() <= 5));
+                @endif
             })();
         </script>
     </head>
     <body class="enby-stripe min-h-dvh bg-zinc-50 dark:bg-zinc-900">
-        <x-ui.holiday-lights />
+        @if (config('app.holiday_flare'))
+            <x-ui.holiday-lights />
+        @endif
 
         <flux:sidebar sticky collapsible="mobile" class="overscroll-x-auto! bg-zinc-50 dark:bg-zinc-900">
             <a href="/" class="max-lg:hidden self-start rounded-lg px-2 pt-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-enby-purple">

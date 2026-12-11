@@ -62,4 +62,15 @@ class SiteBrandingTest extends TestCase
             ->assertSee('holiday-only holiday-lights', false)
             ->assertSee('holiday-only pointer-events-none absolute', false);
     }
+
+    #[Test]
+    public function holiday_flare_can_be_turned_off(): void
+    {
+        config(['app.holiday_flare' => false]);
+
+        $this->get('/')
+            ->assertOk()
+            ->assertDontSee('data-holiday', false)
+            ->assertDontSee('holiday-lights', false);
+    }
 }
