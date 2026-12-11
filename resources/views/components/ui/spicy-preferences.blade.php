@@ -32,7 +32,13 @@
             })
 
             this.$watch('holidayFlare', (show) => {
-                document.documentElement.toggleAttribute('data-holiday', show)
+                const root = document.documentElement
+
+                if (show && root.dataset.holidaySeason) {
+                    root.dataset.holiday = root.dataset.holidaySeason
+                } else {
+                    delete root.dataset.holiday
+                }
                 this.remember('techenby:holiday-flare', show)
                 this.$dispatch('techenby-preferences', { holidayFlare: show })
             })

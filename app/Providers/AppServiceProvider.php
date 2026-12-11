@@ -9,6 +9,7 @@ use Illuminate\Support\ServiceProvider;
 use Livewire\Mechanisms\FrontendAssets\FrontendAssets;
 use Livewire\Mechanisms\HandleRequests\EndpointResolver;
 use Statamic\Facades\Entry;
+use Statamic\Statamic;
 use Statamic\StaticSite\SSG;
 
 class AppServiceProvider extends ServiceProvider
@@ -35,6 +36,9 @@ class AppServiceProvider extends ServiceProvider
                 $assets->hasRenderedStyles = false;
             });
         }
+
+        // Control panel actions can only call named callbacks, so give them one that opens a link in a new tab.
+        Statamic::inlineScript("document.addEventListener('DOMContentLoaded', () => Statamic.\$callbacks.add('openInNewTab', (url) => window.open(url, '_blank', 'noopener')))");
 
         // Plain Laravel routes aren't crawled by the generator, so list the Log filters, their feeds, and the friends OPML.
         SSG::addUrls(function (): array {

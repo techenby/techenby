@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use PHPUnit\Framework\Attributes\Test;
+use Statamic\Facades\Entry;
 use Tests\TestCase;
 
 class SiteBrandingTest extends TestCase
@@ -54,14 +55,47 @@ class SiteBrandingTest extends TestCase
     }
 
     #[Test]
-    public function holiday_lights_and_santa_hat_render_only_behind_the_seasonal_flag(): void
+    public function the_head_script_schedules_each_published_holiday_by_its_decoration(): void
     {
+        Entry::query()->where('collection', 'holidays')->get()->each->delete();
+        $this->makeHoliday('pride-month', 'pride', '06-01', '06-30');
+        $this->makeHoliday('winter-holidays', 'winter', '12-01', '01-05');
+        $this->makeHoliday('draft-holiday', 'winter', '03-01', '03-02', published: false);
+
+        $response = $this->get('/');
+
+        $response->assertOk()
+            ->assertSee('[{"decoration":"pride","startsOn":"06-01","endsOn":"06-30"},{"decoration":"winter","startsOn":"12-01","endsOn":"01-05"}]', false)
+            ->assertDontSee('"startsOn":"03-01"', false);
+        $response->assertSee('holiday-pride holiday-lights', false)
+            ->assertSee('holiday-flag holiday-flag-rainbow', false)
+            ->assertSee('holiday-winter holiday-lights', false)
+            ->assertSee('holiday-winter pointer-events-none absolute', false);
+    }
+
+    #[Test]
+    public function only_decorations_with_a_holiday_are_strung_across_the_page(): void
+    {
+        Entry::query()->where('collection', 'holidays')->get()->each->delete();
+        $this->makeHoliday('pride-month', 'pride', '06-01', '06-30');
+
         $this->get('/')
             ->assertOk()
-            ->assertSee('const isHolidaySeason = today.getMonth() === 11 || (today.getMonth() === 0 && today.getDate() <= 5);', false)
-            ->assertSee("root.toggleAttribute('data-holiday', isHolidaySeason && holidayFlare !== 'false');", false)
-            ->assertSee('holiday-only holiday-lights', false)
-            ->assertSee('holiday-only pointer-events-none absolute', false);
+            ->assertSee('holiday-pride holiday-lights', false)
+            ->assertDontSee('holiday-winter holiday-lights', false);
+    }
+
+    #[Test]
+    public function a_draft_holidays_decoration_can_be_previewed_but_is_never_scheduled(): void
+    {
+        Entry::query()->where('collection', 'holidays')->get()->each->delete();
+        $this->makeHoliday('pride-month', 'pride', '06-01', '06-30', published: false);
+
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('const previewDecoration = ["pride"].includes(requestedDecoration)', false)
+            ->assertSee('?? [].find(', false)
+            ->assertSee('holiday-pride holiday-lights', false);
     }
 
     #[Test]
@@ -71,8 +105,18 @@ class SiteBrandingTest extends TestCase
 
         $this->get('/')
             ->assertOk()
-            ->assertDontSee('isHolidaySeason', false)
+            ->assertDontSee('const monthDay', false)
             ->assertDontSee('holiday-lights', false)
             ->assertDontSee('x-model="holidayFlare"', false);
+    }
+
+    private function makeHoliday(string $slug, string $decoration, string $startsOn, string $endsOn, bool $published = true): void
+    {
+        Entry::make()
+            ->collection('holidays')
+            ->slug($slug)
+            ->published($published)
+            ->data(['title' => $slug, 'decoration' => $decoration, 'starts_on' => $startsOn, 'ends_on' => $endsOn])
+            ->save();
     }
 }

@@ -1,0 +1,43 @@
+title: Holiday
+fields:
+  -
+    handle: title
+    field:
+      type: text
+      display: Title
+      required: true
+      validate:
+        - required
+  -
+    handle: decoration
+    field:
+      type: select
+      display: Decoration
+      instructions: 'What hangs across the top of the site. Each style is drawn in code, so a new one needs a developer.'
+      options:
+        winter: 'Winter lights and a Santa hat'
+        pride: 'Pride flags'
+      validate:
+        - required
+  -
+    handle: starts_on
+    field:
+      type: text
+      display: 'Starts on'
+      instructions: 'Month and day, as MM-DD. Repeats every year.'
+      placeholder: 06-01
+      width: 50
+      validate:
+        - required
+        - 'regex:/^(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$/'
+  -
+    handle: ends_on
+    field:
+      type: text
+      display: 'Ends on'
+      instructions: 'Month and day, as MM-DD, inclusive. An end before the start wraps into the next year.'
+      placeholder: 06-30
+      width: 50
+      validate:
+        - required
+        - 'regex:/^(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$/'

@@ -128,8 +128,8 @@ return [
     | Holiday Flare
     |--------------------------------------------------------------------------
     |
-    | When enabled, the site strings holiday lights across the top of every
-    | page and puts a Santa hat on the avatar from December 1 to January 5.
+    | When enabled, the site decorates itself for each entry in the Holidays
+    | collection, such as winter lights and a Santa hat or Pride flags.
     |
     */
 

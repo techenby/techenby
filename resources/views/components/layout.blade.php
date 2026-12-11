@@ -2,6 +2,7 @@
 
 @php
     use Carbon\CarbonInterface;
+    use Statamic\Facades\Entry;
     use Statamic\Facades\GlobalSet;
     use Statamic\Fields\Value;
 
@@ -10,6 +11,19 @@
 
     $comms = collect(GlobalSet::findByHandle('andy')?->inCurrentSite()?->toAugmentedCollection()->get('comms')?->value() ?? [])
         ->when($hideEmail, fn ($comms) => $comms->reject(fn ($method) => str_starts_with((string) $method->url, 'mailto:')));
+
+    $allHolidays = config('app.holiday_flare') ? Entry::query()->where('collection', 'holidays')->get() : collect();
+
+    $decorations = $allHolidays->map(fn ($holiday) => $holiday->get('decoration'))->unique()->values();
+
+    $holidays = $allHolidays
+        ->filter(fn ($holiday) => $holiday->published())
+        ->map(fn ($holiday) => [
+            'decoration' => $holiday->get('decoration'),
+            'startsOn' => $holiday->get('starts_on'),
+            'endsOn' => $holiday->get('ends_on'),
+        ])
+        ->values();
 @endphp
 
 <!doctype html>
@@ -73,25 +87,35 @@
 
                 root.toggleAttribute('data-reading-comfort-collapsed', readingComfortCollapsed === 'true');
 
-                @if (config('app.holiday_flare'))
+                @if ($decorations->isNotEmpty())
                     const today = new Date();
-                    const isHolidaySeason = today.getMonth() === 11 || (today.getMonth() === 0 && today.getDate() <= 5);
+                    const monthDay = `${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
+                    const requestedDecoration = new URLSearchParams(location.search).get('holiday');
+                    const previewDecoration = @json($decorations).includes(requestedDecoration) ? requestedDecoration : null;
+                    const decoration = previewDecoration ?? @json($holidays).find(({ startsOn, endsOn }) => startsOn <= endsOn
+                        ? monthDay >= startsOn && monthDay <= endsOn
+                        : monthDay >= startsOn || monthDay <= endsOn)?.decoration;
                     let holidayFlare = null;
 
                     try {
                         holidayFlare = localStorage.getItem('techenby:holiday-flare');
                     } catch {}
 
-                    root.toggleAttribute('data-holiday-season', isHolidaySeason);
-                    root.toggleAttribute('data-holiday', isHolidaySeason && holidayFlare !== 'false');
+                    if (decoration) {
+                        root.dataset.holidaySeason = decoration;
+
+                        if (previewDecoration || holidayFlare !== 'false') {
+                            root.dataset.holiday = decoration;
+                        }
+                    }
                 @endif
             })();
         </script>
     </head>
     <body class="enby-stripe min-h-dvh bg-zinc-50 dark:bg-zinc-900">
-        @if (config('app.holiday_flare'))
-            <x-ui.holiday-lights />
-        @endif
+        @foreach ($decorations as $decoration)
+            <x-ui.holiday-lights :$decoration />
+        @endforeach
 
         <flux:sidebar sticky collapsible="mobile" class="overscroll-x-auto! bg-zinc-50 dark:bg-zinc-900">
             <a href="/" class="max-lg:hidden self-start rounded-lg px-2 pt-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-enby-purple">
