@@ -6,6 +6,7 @@
         textSize: document.documentElement.dataset.textSize ?? 'base',
         reduceMotion: document.documentElement.classList.contains('reduce-motion'),
         collapsed: 'readingComfortCollapsed' in document.documentElement.dataset,
+        holidayFlare: 'holiday' in document.documentElement.dataset,
         remember(key, value) {
             try { localStorage.setItem(key, value) } catch {}
         },
@@ -28,6 +29,12 @@
                 this.remember('techenby:reduce-motion', reduce)
                 this.syncCarousels(reduce)
                 this.$dispatch('techenby-preferences', { reduceMotion: reduce })
+            })
+
+            this.$watch('holidayFlare', (show) => {
+                document.documentElement.toggleAttribute('data-holiday', show)
+                this.remember('techenby:holiday-flare', show)
+                this.$dispatch('techenby-preferences', { holidayFlare: show })
             })
 
             this.$watch('collapsed', (collapsed) => {
@@ -60,6 +67,13 @@
                     <flux:label class="font-normal text-zinc-600 dark:text-zinc-300">Reduce motion</flux:label>
                     <flux:switch x-model="reduceMotion" />
                 </flux:field>
+
+                @if (config('app.holiday_flare'))
+                    <flux:field variant="inline" class="holiday-season-only justify-between">
+                        <flux:label class="font-normal text-zinc-600 dark:text-zinc-300">Holiday decorations</flux:label>
+                        <flux:switch x-model="holidayFlare" />
+                    </flux:field>
+                @endif
 
                 <div class="flex flex-col gap-2">
                     <flux:label class="font-normal text-zinc-600 dark:text-zinc-300">Appearance</flux:label>

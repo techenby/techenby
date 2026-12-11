@@ -14,6 +14,7 @@ class ReadingComfortTest extends TestCase
             ->assertOk()
             ->assertSee("localStorage.getItem('techenby:text-size')", false)
             ->assertSee("localStorage.getItem('techenby:reduce-motion')", false)
+            ->assertSee("localStorage.getItem('techenby:holiday-flare')", false)
             ->assertSee("matchMedia('(prefers-reduced-motion: reduce)')", false);
     }
 
@@ -24,6 +25,7 @@ class ReadingComfortTest extends TestCase
             ->assertOk()
             ->assertSee('x-model="textSize"', false)
             ->assertSee('x-model="reduceMotion"', false)
+            ->assertSee('x-model="holidayFlare"', false)
             ->assertSee('x-model="$flux.appearance"', false)
             ->assertSee('aria-label="Text size"', false)
             ->assertSee('aria-label="Appearance"', false);

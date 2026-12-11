@@ -58,7 +58,8 @@ class SiteBrandingTest extends TestCase
     {
         $this->get('/')
             ->assertOk()
-            ->assertSee("root.toggleAttribute('data-holiday', today.getMonth() === 11 || (today.getMonth() === 0 && today.getDate() <= 5));", false)
+            ->assertSee('const isHolidaySeason = today.getMonth() === 11 || (today.getMonth() === 0 && today.getDate() <= 5);', false)
+            ->assertSee("root.toggleAttribute('data-holiday', isHolidaySeason && holidayFlare !== 'false');", false)
             ->assertSee('holiday-only holiday-lights', false)
             ->assertSee('holiday-only pointer-events-none absolute', false);
     }
@@ -70,7 +71,8 @@ class SiteBrandingTest extends TestCase
 
         $this->get('/')
             ->assertOk()
-            ->assertDontSee('data-holiday', false)
-            ->assertDontSee('holiday-lights', false);
+            ->assertDontSee('isHolidaySeason', false)
+            ->assertDontSee('holiday-lights', false)
+            ->assertDontSee('x-model="holidayFlare"', false);
     }
 }

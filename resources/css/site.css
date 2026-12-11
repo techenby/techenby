@@ -304,9 +304,11 @@ a pull let go short of closing settles back with one.
     transition-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
 }
 
-/* Holiday flare (Dec 1 – Jan 5): the head script sets data-holiday on <html> in season. */
-html:not([data-holiday]) .holiday-only {
-    display: none;
+/* Holiday flare (Dec 1 – Jan 5): the head script sets data-holiday-season on <html> in season,
+   and data-holiday unless the visitor turned the decorations off in Reading comfort. */
+html:not([data-holiday]) .holiday-only,
+html:not([data-holiday-season]) .holiday-season-only {
+    display: none !important;
 }
 
 .holiday-lights {

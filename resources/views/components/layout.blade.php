@@ -75,7 +75,15 @@
 
                 @if (config('app.holiday_flare'))
                     const today = new Date();
-                    root.toggleAttribute('data-holiday', today.getMonth() === 11 || (today.getMonth() === 0 && today.getDate() <= 5));
+                    const isHolidaySeason = today.getMonth() === 11 || (today.getMonth() === 0 && today.getDate() <= 5);
+                    let holidayFlare = null;
+
+                    try {
+                        holidayFlare = localStorage.getItem('techenby:holiday-flare');
+                    } catch {}
+
+                    root.toggleAttribute('data-holiday-season', isHolidaySeason);
+                    root.toggleAttribute('data-holiday', isHolidaySeason && holidayFlare !== 'false');
                 @endif
             })();
         </script>
