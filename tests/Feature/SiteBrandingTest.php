@@ -52,4 +52,14 @@ class SiteBrandingTest extends TestCase
         $this->assertSame(2, substr_count($response->getContent(), 'src="/assets/avatar-2025-square.jpeg"'));
         $response->assertSee('lg:hidden', false);
     }
+
+    #[Test]
+    public function holiday_lights_and_santa_hat_render_only_behind_the_seasonal_flag(): void
+    {
+        $this->get('/')
+            ->assertOk()
+            ->assertSee("root.toggleAttribute('data-holiday', today.getMonth() === 11 || (today.getMonth() === 0 && today.getDate() <= 5));", false)
+            ->assertSee('holiday-only holiday-lights', false)
+            ->assertSee('holiday-only pointer-events-none absolute', false);
+    }
 }
