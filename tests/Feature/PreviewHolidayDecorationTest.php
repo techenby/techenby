@@ -7,7 +7,6 @@ use PHPUnit\Framework\Attributes\Test;
 use Statamic\Contracts\Entries\Entry as EntryContract;
 use Statamic\Facades\Action;
 use Statamic\Facades\Entry;
-use Statamic\Facades\User;
 use Tests\TestCase;
 
 class PreviewHolidayDecorationTest extends TestCase
@@ -15,7 +14,7 @@ class PreviewHolidayDecorationTest extends TestCase
     #[Test]
     public function running_it_opens_the_home_page_with_the_holidays_decoration_in_a_new_tab(): void
     {
-        $this->actingAs(User::all()->first()->makeSuper());
+        $this->signInAsSuperUser();
         $holiday = $this->makeHoliday('pride');
 
         $response = $this->postJson(cp_route('collections.entries.actions.run', 'holidays'), [
@@ -32,7 +31,7 @@ class PreviewHolidayDecorationTest extends TestCase
     #[Test]
     public function it_is_offered_on_holidays_but_not_on_other_entries(): void
     {
-        $this->actingAs(User::all()->first()->makeSuper());
+        $this->signInAsSuperUser();
         $holiday = $this->makeHoliday('winter');
         $logEntry = Entry::query()->where('collection', 'log')->first();
 
@@ -43,7 +42,7 @@ class PreviewHolidayDecorationTest extends TestCase
     #[Test]
     public function the_control_panel_can_open_links_in_a_new_tab(): void
     {
-        $this->actingAs(User::all()->first()->makeSuper());
+        $this->signInAsSuperUser();
 
         $this->get(cp_route('dashboard'))
             ->assertOk()

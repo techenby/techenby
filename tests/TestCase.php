@@ -8,6 +8,7 @@ use Illuminate\Support\Str;
 use Statamic\Contracts\Entries\Entry as EntryContract;
 use Statamic\Facades\Entry;
 use Statamic\Facades\Stache;
+use Statamic\Facades\User;
 use Statamic\Testing\Concerns\PreventsSavingStacheItemsToDisk;
 
 abstract class TestCase extends BaseTestCase
@@ -42,6 +43,19 @@ abstract class TestCase extends BaseTestCase
                 File::copyDirectory($directory, Stache::store($key)->directory());
             }
         }
+    }
+
+    /**
+     * Sign in as a super user. Statamic Core allows only one user, so reuse a stored one when it exists
+     * (users aren't tracked in git, so a fresh checkout has none).
+     */
+    protected function signInAsSuperUser(): void
+    {
+        $user = User::all()->first() ?? User::make()->email('test@example.com');
+
+        $user->makeSuper()->save();
+
+        $this->actingAs($user);
     }
 
     /**

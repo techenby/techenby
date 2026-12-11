@@ -9,7 +9,6 @@ use App\Widgets\Shortcuts;
 use Illuminate\Support\Carbon;
 use PHPUnit\Framework\Attributes\Test;
 use Statamic\Facades\Entry;
-use Statamic\Facades\User;
 use Statamic\Widgets\Widget;
 use Tests\TestCase;
 
@@ -19,7 +18,7 @@ class DashboardWidgetsTest extends TestCase
     {
         parent::setUp();
 
-        $this->actingAs(User::all()->first()->makeSuper());
+        $this->signInAsSuperUser();
     }
 
     #[Test]

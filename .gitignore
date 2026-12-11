@@ -44,3 +44,5 @@ opencode.json
 .env.staging
 /.playwright-mcp
 .env.before_lerd
+/users/*
+!/users/.gitkeep
