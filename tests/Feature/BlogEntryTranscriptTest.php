@@ -138,7 +138,7 @@ class BlogEntryTranscriptTest extends TestCase
     }
 
     #[Test]
-    public function a_long_reply_shows_its_end_unless_it_closes_the_session(): void
+    public function a_long_reply_shows_its_start_until_it_is_opened(): void
     {
         $long = fn (string $word): array => ['text' => [['type' => 'paragraph', 'content' => [['type' => 'text', 'text' => str_repeat("{$word} ", 250)]]]]];
 
@@ -154,9 +154,8 @@ class BlogEntryTranscriptTest extends TestCase
         $html = $this->get('/log/transcript-test-post')->assertOk()->getContent();
 
         $this->assertSame(2, substr_count($html, 'Show the full reply'));
-        $this->assertSame(1, substr_count($html, 'data-clamped:justify-end'));
-        $this->assertSame(1, substr_count($html, 'data-clamped:mask-b-from-60%'));
-        $this->assertLessThan(strpos($html, 'data-clamped:mask-b-from-60%'), strpos($html, 'data-clamped:justify-end'));
+        $this->assertSame(2, substr_count($html, 'data-clamped:mask-b-from-60%'));
+        $this->assertStringNotContainsString('data-clamped:justify-end', $html);
     }
 
     #[Test]

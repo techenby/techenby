@@ -10,13 +10,13 @@ use Carbon\CarbonInterface;
  * (folded away on the page), and the reply that answered it.
  *
  * @phpstan-type Block array{set: ?string, html?: string, values?: array<string, mixed>}
- * @phpstan-type Turn array{prompt: ?array<string, mixed>, steps: list<Block>, toolRuns: int, reply: ?array<string, mixed>, clamp: ?string}
+ * @phpstan-type Turn array{prompt: ?array<string, mixed>, steps: list<Block>, toolRuns: int, reply: ?array<string, mixed>, clamp: bool}
  * @phpstan-type Window array{set: 'session_window', values: array{title: string, meta: ?string, date: ?CarbonInterface, turns: list<Turn>}}
  */
 class SessionTranscript
 {
     /**
-     * Replies longer than this many words show a preview until they're opened.
+     * Replies longer than this many words show their start until they're opened.
      */
     public const CLAMP_WORDS = 200;
 
@@ -71,12 +71,6 @@ class SessionTranscript
             : [$note, null];
 
         $turns = $this->turns($blocks);
-
-        if ($turns !== []) {
-            // Showing the end of the last reply would hide its summary, since nothing answers it.
-            $last = array_key_last($turns);
-            $turns[$last]['clamp'] = $turns[$last]['clamp'] === null ? null : 'start';
-        }
 
         $date = $marker['date'] ?? null;
 
@@ -146,7 +140,7 @@ class SessionTranscript
             'steps' => array_values($blocks),
             'toolRuns' => count(array_filter($blocks, fn (array $block): bool => ($block['set'] ?? null) === 'tool_calls')),
             'reply' => $reply,
-            'clamp' => $reply !== null && $this->wordCount($reply) > self::CLAMP_WORDS ? 'end' : null,
+            'clamp' => $reply !== null && $this->wordCount($reply) > self::CLAMP_WORDS,
         ];
     }
 

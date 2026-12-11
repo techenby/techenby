@@ -4,8 +4,8 @@
     $text = (string) ($text ?? '');
     $heading = filled($label ?? null) ? (string) $label : 'Claude';
 
-    // A long reply shows a preview: its end when my next prompt answers it, its start when it closes the session.
-    $clamp = in_array($clamp ?? null, ['start', 'end'], true) ? $clamp : null;
+    // A long reply shows its start until it's opened.
+    $clamp = (bool) ($clamp ?? false);
 @endphp
 
 @if (filled(trim(strip_tags($text, '<img><hr><table>'))))
@@ -19,8 +19,8 @@
 
         <div class="flex flex-col rounded-2xl rounded-tl-md border border-zinc-200 bg-white text-base/7 text-zinc-700 dark:border-white/10 dark:bg-white/5 dark:text-zinc-300">
             @if ($clamp)
-                <div x-show="! open" @class(['px-5', 'order-first pt-4' => $clamp === 'end', 'order-last pb-4' => $clamp === 'start'])>
-                    <flux:button size="sm" :icon="$clamp === 'end' ? 'chevron-up' : 'chevron-down'" icon:variant="micro" aria-expanded="false" x-on:click="open = true">Show the full reply</flux:button>
+                <div x-show="! open" class="order-last px-5 pb-4">
+                    <flux:button size="sm" icon="chevron-down" icon:variant="micro" aria-expanded="false" x-on:click="open = true">Show the full reply</flux:button>
                 </div>
             @endif
 
@@ -28,9 +28,7 @@
                 @if ($clamp) data-clamped x-bind:data-clamped="! open" @endif
                 @class([
                     'space-y-4 px-5 py-4',
-                    'data-clamped:flex data-clamped:max-h-48 data-clamped:flex-col data-clamped:overflow-hidden data-clamped:*:shrink-0' => $clamp,
-                    'data-clamped:justify-end data-clamped:mask-t-from-60%' => $clamp === 'end',
-                    'data-clamped:mask-b-from-60%' => $clamp === 'start',
+                    'data-clamped:flex data-clamped:max-h-48 data-clamped:flex-col data-clamped:overflow-hidden data-clamped:mask-b-from-60% data-clamped:*:shrink-0' => $clamp,
                 ])
             >
                 {!! app(BlogCodeHighlighter::class)->highlight($text) !!}
