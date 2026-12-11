@@ -53,8 +53,7 @@
                 {{ $readingMinutes }} min read
             @endif
             @if ($update)
-                <span aria-hidden="true">·</span>
-                <a href="#{{ $update['id'] }}" class="font-medium text-enby-purple-text underline decoration-enby-purple decoration-2 underline-offset-4 dark:text-enby-purple-on-dark">Updated @if ($update['date']){{ $update['date']->format('M j, Y') }}: @endif{{ $update['title'] }}</a>
+                <a href="#{{ $update['id'] }}" class="mt-1.5 block w-fit font-medium text-enby-purple-text underline decoration-enby-purple decoration-2 underline-offset-4 dark:text-enby-purple-on-dark">Updated @if ($update['date']){{ $update['date']->format('M j, Y') }}: @endif{{ $update['title'] }}</a>
             @endif
         </p>
     </header>

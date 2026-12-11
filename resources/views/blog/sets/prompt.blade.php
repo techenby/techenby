@@ -4,7 +4,7 @@
 @endphp
 
 @if ($text !== '')
-    <figure data-chat-prompt class="ml-auto w-fit max-w-[88%] {{ $class ?? '' }}">
+    <figure data-chat-prompt class="ml-auto w-fit max-w-[94%] sm:max-w-[88%] {{ $class ?? '' }}">
         <figcaption class="mb-2 flex items-center justify-end gap-2 text-sm/5 font-semibold text-zinc-800 dark:text-white">
             Andy
             <x-ui.avatar size="xs" alt="" />

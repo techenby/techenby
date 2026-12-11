@@ -15,7 +15,7 @@
         @endif
     </div>
 
-    <div class="flex flex-col gap-6 p-6">
+    <div class="flex flex-col gap-6 p-4 sm:p-6">
         @foreach ($window['turns'] as $turn)
             @if ($turn['prompt'])
                 @include('blog.sets.prompt', [...$turn['prompt'], 'class' => $loop->first ? '' : 'mt-4'])

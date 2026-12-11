@@ -5,13 +5,18 @@
     $tileCount = $photos->count() + count($models);
     $shownCount = $limit ? min($limit, $tileCount) : $tileCount;
     $hiddenCount = $tileCount - $shownCount;
+
+    // In the two-column phone grid, an odd last photo spans the row instead of leaving a gap beside it.
+    $widensLastPhoto = str_starts_with($columns, 'grid-cols-2 ') && $shownCount % 2 === 1 && $shownCount <= $photos->count();
 @endphp
 
 <div {{ $attributes }} data-lightbox>
     {{-- Tiles past the limit stay in the page (hidden) so each thumb still lines up with its lightbox slide. --}}
-    <ul role="list" aria-label="Photos of {{ $title }}" class="grid gap-3 {{ $columns }}">
+    <ul role="list" aria-label="Photos of {{ $title }}" class="grid list-none gap-3 space-y-0 pl-0 {{ $columns }}">
         @foreach ($photos as $photo)
-            <li @class(['relative', 'hidden' => $loop->index >= $shownCount])>
+            @php($isWide = $widensLastPhoto && $loop->iteration === $shownCount)
+
+            <li @class(['relative', 'hidden' => $loop->index >= $shownCount, 'max-sm:col-span-full' => $isWide])>
                 {{-- Uncropped thumbs (cropped by CSS instead) share the full photo's aspect ratio, so the open/close morph doesn't reframe mid-flight. --}}
                 <button
                     type="button"
@@ -20,7 +25,7 @@
                     class="relative block w-full rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-enby-purple"
                 >
                     <span class="sr-only">View larger:</span>
-                    <img src="{{ $photo['thumb'] }}" alt="{{ $photo['alt'] }}" loading="lazy" style="object-position: {{ $photo['focus'] }}" data-lightbox-thumb data-focus="{{ $photo['focus'] }}" class="aspect-square w-full rounded-lg object-cover ring-1 ring-zinc-950/10 dark:ring-white/10">
+                    <img src="{{ $photo['thumb'] }}" alt="{{ $photo['alt'] }}" loading="lazy" style="object-position: {{ $photo['focus'] }}" data-lightbox-thumb data-focus="{{ $photo['focus'] }}" @class(['aspect-square w-full rounded-lg object-cover ring-1 ring-zinc-950/10 dark:ring-white/10', 'max-sm:aspect-2/1' => $isWide])>
                     @if ($hiddenCount && $loop->iteration === $shownCount)
                         <x-ui.photo-grid-more :count="$hiddenCount" />
                     @endif

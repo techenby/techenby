@@ -15,7 +15,11 @@
             @foreach ($items as $item)
                 @php($photo = $item['photos'][0] ?? null)
 
-                <li class="grid min-h-22 grid-cols-[minmax(0,1fr)_3.5rem] items-center gap-x-6 gap-y-1 py-4 sm:grid-cols-[7rem_minmax(0,1fr)_3.5rem]">
+                <li @class([
+                    'grid min-h-22 items-center gap-x-6 gap-y-1 py-4 sm:grid-cols-[7rem_minmax(0,1fr)_3.5rem]',
+                    'grid-cols-[minmax(0,1fr)_3.5rem]' => $photo,
+                    'grid-cols-1 content-center' => ! $photo,
+                ])>
                     <p class="text-sm/5 text-zinc-600 dark:text-zinc-400">
                         <span class="font-semibold text-zinc-800 sm:block dark:text-zinc-200">{{ $item['type'] }}</span>
                         @if ($item['date'])
