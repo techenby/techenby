@@ -16,7 +16,13 @@ fields:
       instructions: 'What hangs across the top of the site. Each style is drawn in code, so a new one needs a developer.'
       options:
         winter: 'Winter lights and a Santa hat'
+        newyear: 'Gold and silver lights and a party hat'
         pride: 'Pride flags'
+        nonbinary: 'Nonbinary flags'
+        trans: 'Trans flags'
+        birthday: 'Birthday pennants and a party hat'
+        spooky: 'Cobwebs, a spider, and a witch hat'
+        pirate: 'Jolly Roger flags and a straw hat'
       validate:
         - required
   -

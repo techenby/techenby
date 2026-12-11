@@ -309,7 +309,13 @@ a pull let go short of closing settles back with one.
    turned the decorations off in Reading comfort. Each decoration shows only in its own season. */
 html:not([data-holiday-season]) .holiday-season-only,
 html:not([data-holiday="winter"]) .holiday-winter,
-html:not([data-holiday="pride"]) .holiday-pride {
+html:not([data-holiday="pride"]) .holiday-pride,
+html:not([data-holiday="nonbinary"]) .holiday-nonbinary,
+html:not([data-holiday="trans"]) .holiday-trans,
+html:not([data-holiday="birthday"]) .holiday-birthday,
+html:not([data-holiday="spooky"]) .holiday-spooky,
+html:not([data-holiday="pirate"]) .holiday-pirate,
+html:not([data-holiday="newyear"]) .holiday-newyear {
     display: none !important;
 }
 
@@ -319,9 +325,9 @@ html:not([data-holiday="pride"]) .holiday-pride {
     background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 16'%3E%3Cpath d='M0 2Q20 16 40 2' fill='none' stroke='%233f3f46' stroke-width='1.5'/%3E%3C/svg%3E") 1.25rem 0 / 2.5rem 1rem repeat-x;
 }
 
-/* Pride bunting hangs on a longer, shallower swag than the lights: 10rem wide, dipping 0.3rem.
+/* Bunting hangs on a longer, shallower swag than the lights: 10rem wide, dipping 0.3rem.
    The component places each flag on this curve and tilts it to match, so keep the two in step. */
-.holiday-lights.holiday-pride {
+.holiday-lights.holiday-bunting {
     padding-left: 0;
     background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 12'%3E%3Cpath d='M0 1Q50 7 100 1' fill='none' stroke='%233f3f46' stroke-width='0.9'/%3E%3C/svg%3E") 0 0 / 10rem 1.2rem repeat-x;
 }
@@ -401,6 +407,42 @@ html:not([data-holiday="pride"]) .holiday-pride {
     --flag-stripes: linear-gradient(to right, #000000 0 25%, #A3A3A3 0 50%, #FFFFFF 0 75%, #800080 0);
 }
 
+.holiday-flag[class*="holiday-flag-pennant-"] {
+    width: 0.875rem;
+    height: 0.9375rem;
+    border-radius: 0;
+    box-shadow: none;
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
+.holiday-flag-pennant-red {
+    --flag-stripes: #E43B44;
+}
+
+.holiday-flag-pennant-yellow {
+    --flag-stripes: #FCF434;
+}
+
+.holiday-flag-pennant-green {
+    --flag-stripes: #3FA34D;
+}
+
+.holiday-flag-pennant-blue {
+    --flag-stripes: #3B8FE4;
+}
+
+.holiday-flag-pennant-purple {
+    --flag-stripes: #9C59D1;
+}
+
+.holiday-flag-pennant-pink {
+    --flag-stripes: #F5A9B8;
+}
+
+.holiday-flag-jolly-roger {
+    --flag-stripes: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 13'%3E%3Cg fill='%23FBF7EE'%3E%3Ccircle cx='5' cy='4.6' r='2.3'/%3E%3Crect x='3.7' y='5.6' width='2.6' height='1.9' rx='0.4'/%3E%3C/g%3E%3Cg fill='%231F1F23'%3E%3Ccircle cx='4.15' cy='4.6' r='0.6'/%3E%3Ccircle cx='5.85' cy='4.6' r='0.6'/%3E%3C/g%3E%3Cpath d='M2.2 8.2L7.8 10.8M7.8 8.2L2.2 10.8' stroke='%23FBF7EE' stroke-width='0.9' stroke-linecap='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat, #1F1F23;
+}
+
 @keyframes holiday-sway {
     from {
         rotate: -3deg;
@@ -408,5 +450,19 @@ html:not([data-holiday="pride"]) .holiday-pride {
 
     to {
         rotate: 3deg;
+    }
+}
+
+.holiday-spider {
+    animation: holiday-spider-bob 3.2s ease-in-out infinite alternate;
+}
+
+@keyframes holiday-spider-bob {
+    from {
+        translate: 0 0;
+    }
+
+    to {
+        translate: 0 1.75rem;
     }
 }

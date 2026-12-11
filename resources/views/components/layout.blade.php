@@ -16,6 +16,10 @@
 
     $decorations = $allHolidays->map(fn ($holiday) => $holiday->get('decoration'))->unique()->values();
 
+    // The head script takes the first holiday that covers today, so list the shortest ranges first:
+    // a one-day holiday inside a longer season (New Year's Eve inside winter) wins on its days.
+    $dayOfYear = fn (string $monthDay): int => Carbon\Carbon::createFromFormat('Y-m-d', "2000-{$monthDay}")->dayOfYear;
+
     $holidays = $allHolidays
         ->filter(fn ($holiday) => $holiday->published())
         ->map(fn ($holiday) => [
@@ -23,6 +27,7 @@
             'startsOn' => $holiday->get('starts_on'),
             'endsOn' => $holiday->get('ends_on'),
         ])
+        ->sortBy(fn (array $holiday): int => ($dayOfYear($holiday['endsOn']) - $dayOfYear($holiday['startsOn']) + 366) % 366)
         ->values();
 @endphp
 
@@ -114,7 +119,11 @@
     </head>
     <body class="enby-stripe min-h-dvh bg-zinc-50 dark:bg-zinc-900">
         @foreach ($decorations as $decoration)
-            <x-ui.holiday-lights :$decoration />
+            @if ($decoration === 'spooky')
+                <x-ui.holiday-cobwebs />
+            @else
+                <x-ui.holiday-lights :$decoration />
+            @endif
         @endforeach
 
         <flux:sidebar sticky collapsible="mobile" class="overscroll-x-auto! bg-zinc-50 dark:bg-zinc-900">

@@ -86,6 +86,34 @@ class SiteBrandingTest extends TestCase
     }
 
     #[Test]
+    public function a_shorter_holiday_inside_a_longer_one_is_scheduled_first_so_it_wins_its_days(): void
+    {
+        Entry::query()->where('collection', 'holidays')->get()->each->delete();
+        $this->makeHoliday('winter-holidays', 'winter', '12-01', '01-05');
+        $this->makeHoliday('new-years-eve', 'newyear', '12-31', '01-01');
+
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('[{"decoration":"newyear","startsOn":"12-31","endsOn":"01-01"},{"decoration":"winter","startsOn":"12-01","endsOn":"01-05"}]', false);
+    }
+
+    #[Test]
+    public function spooky_season_hangs_cobwebs_instead_of_a_string(): void
+    {
+        Entry::query()->where('collection', 'holidays')->get()->each->delete();
+        $this->makeHoliday('spooky-season', 'spooky', '10-01', '10-31');
+        $this->makeHoliday('andys-birthday', 'birthday', '07-16', '07-16');
+
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('holiday-spooky pointer-events-none fixed', false)
+            ->assertSee('holiday-spider', false)
+            ->assertDontSee('holiday-spooky holiday-lights', false)
+            ->assertSee('holiday-birthday holiday-lights', false)
+            ->assertSee('holiday-flag holiday-flag-pennant-red', false);
+    }
+
+    #[Test]
     public function a_draft_holidays_decoration_can_be_previewed_but_is_never_scheduled(): void
     {
         Entry::query()->where('collection', 'holidays')->get()->each->delete();
