@@ -96,8 +96,8 @@
                     const today = new Date();
                     const monthDay = `${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
                     const requestedDecoration = new URLSearchParams(location.search).get('holiday');
-                    const previewDecoration = @json($decorations).includes(requestedDecoration) ? requestedDecoration : null;
-                    const decoration = previewDecoration ?? @json($holidays).find(({ startsOn, endsOn }) => startsOn <= endsOn
+                    const previewDecoration = {{ Js::from($decorations) }}.includes(requestedDecoration) ? requestedDecoration : null;
+                    const decoration = previewDecoration ?? {{ Js::from($holidays) }}.find(({ startsOn, endsOn }) => startsOn <= endsOn
                         ? monthDay >= startsOn && monthDay <= endsOn
                         : monthDay >= startsOn || monthDay <= endsOn)?.decoration;
                     let holidayFlare = null;

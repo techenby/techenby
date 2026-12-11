@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use Illuminate\Support\Js;
 use PHPUnit\Framework\Attributes\Test;
 use Statamic\Facades\Entry;
 use Tests\TestCase;
@@ -65,8 +66,10 @@ class SiteBrandingTest extends TestCase
         $response = $this->get('/');
 
         $response->assertOk()
-            ->assertSee('[{"decoration":"pride","startsOn":"06-01","endsOn":"06-30"},{"decoration":"winter","startsOn":"12-01","endsOn":"01-05"}]', false)
-            ->assertDontSee('"startsOn":"03-01"', false);
+            ->assertSee('?? ' . Js::from([
+                ['decoration' => 'pride', 'startsOn' => '06-01', 'endsOn' => '06-30'],
+                ['decoration' => 'winter', 'startsOn' => '12-01', 'endsOn' => '01-05'],
+            ]) . '.find(', false);
         $response->assertSee('holiday-pride holiday-lights', false)
             ->assertSee('holiday-flag holiday-flag-rainbow', false)
             ->assertSee('holiday-winter holiday-lights', false)
@@ -94,7 +97,10 @@ class SiteBrandingTest extends TestCase
 
         $this->get('/')
             ->assertOk()
-            ->assertSee('[{"decoration":"newyear","startsOn":"12-31","endsOn":"01-01"},{"decoration":"winter","startsOn":"12-01","endsOn":"01-05"}]', false);
+            ->assertSee('?? ' . Js::from([
+                ['decoration' => 'newyear', 'startsOn' => '12-31', 'endsOn' => '01-01'],
+                ['decoration' => 'winter', 'startsOn' => '12-01', 'endsOn' => '01-05'],
+            ]) . '.find(', false);
     }
 
     #[Test]
@@ -121,7 +127,7 @@ class SiteBrandingTest extends TestCase
 
         $this->get('/')
             ->assertOk()
-            ->assertSee('const previewDecoration = ["pride"].includes(requestedDecoration)', false)
+            ->assertSee('const previewDecoration = ' . Js::from(['pride']) . '.includes(requestedDecoration)', false)
             ->assertSee('?? [].find(', false)
             ->assertSee('holiday-pride holiday-lights', false);
     }
