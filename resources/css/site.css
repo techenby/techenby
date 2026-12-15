@@ -21,6 +21,16 @@
         font-size: 112.5%;
     }
 
+    ::selection {
+        background-color: var(--color-enby-yellow);
+        color: var(--color-enby-black);
+    }
+
+    .dark ::selection {
+        background-color: var(--color-enby-purple);
+        color: var(--color-white);
+    }
+
     html.reduce-motion {
         scroll-behavior: auto;
     }
