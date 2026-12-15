@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 218" role="img" aria-label="A yellow two-stud plate sneaks out from under a purple couch with 404 pillows.">
+    <style>
+        .couch-plate { animation: couch-scoot 5.6s ease-in-out infinite; transform-origin: 218px 189px }
+        .couch-pillow { animation: couch-hop 5.6s ease-in-out infinite; transform-origin: 217px 113px }
+        @keyframes couch-scoot {
+            0%, 12%, 92%, 100% { transform: translate(-30px,-41px) }
+            29% { transform: translate(-9px,1px) rotate(-7deg) }
+            34%, 67% { transform: translate(0,0) }
+            72% { transform: translate(4px,-3px) rotate(6deg) }
+        }
+        @keyframes couch-hop {
+            0%, 9%, 24%, 76%, 91%, 100% { transform: none }
+            16%, 83% { transform: translateY(-14px) rotate(6deg) }
+            21%, 88% { transform: translateY(2px) rotate(-2deg) }
+        }
+        .reduce-motion .couch-plate, .reduce-motion .couch-pillow { animation: none }
+        @media (prefers-reduced-motion: reduce) {
+            .couch-plate, .couch-pillow { animation: none }
+        }
+    </style>
+    <defs>
+        <g id="couch-cushion" stroke="#33213f" stroke-linejoin="round">
+            <path d="M-30-29Q-21-25-10-27Q7-29 18-27L30-30L27-17Q31 0 27 17L30 29L17 26Q0 29-17 26L-30 29L-27 16Q-31 0-27-17Z" stroke-width="3"/>
+            <path d="M-23-20Q-18-18-11-20M22 20Q16 17 7 20M-21 15L-23 19" fill="none" stroke-width="2" opacity=".35" stroke-linecap="round"/>
+        </g>
+        <g id="couch-four">
+            <use href="#couch-cushion" fill="#fffdf1"/>
+            <path d="M-4-15L-15 6H13M6-8V16" fill="none" stroke="#532681" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+    </defs>
+    <ellipse cx="219" cy="182" rx="208" ry="9" fill="#9c59d1" opacity=".16"/>
+    <g stroke="#33213f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+        <!-- Reading lamp -->
+        <path d="M47 175V48H53V175" fill="#baa1d4"/>
+        <path d="M30 181Q29 173 50 173T70 181Z" fill="#714095"/>
+        <path d="M35 45V76" fill="none" stroke-width="2"/>
+        <circle cx="35" cy="77" r="3" fill="#fcf434" stroke-width="2"/>
+        <path d="M17 54L30 14Q50 9 70 14L83 54Z" fill="#fcf434"/>
+        <path d="M20 47H80L82 54H18Z" fill="#ebbb38" stroke="none"/>
+        <path d="M17 54H83M36 20L30 39" stroke="#33213f" fill="none"/>
+        <path d="M36 20L30 39" stroke="white" stroke-width="4"/>
+        <!-- Plant -->
+        <path d="M393 146Q378 123 381 103M391 145Q392 101 412 88M394 145Q397 123 416 116" fill="none"/>
+        <path d="M391 130Q371 128 368 93Q392 97 391 130ZM395 116Q389 86 417 78Q421 104 395 116ZM399 137Q407 111 430 109Q424 133 399 137Z" fill="#a87adb"/>
+        <path d="M397 108L408 92M403 131L418 119M385 117L378 105" fill="none" stroke-width="2"/>
+        <path d="M373 144H415L409 175Q408 181 402 181H386Q379 181 379 175Z" fill="#e3ccf8"/>
+        <path d="M373 142H415V152H373Z" fill="#fffdf1"/>
+        <path d="M380 159H412L411 166H381Z" fill="#fcf434" stroke="none"/>
+        <g class="couch-plate" stroke-width="2.5">
+            <path d="M191 187L206 180L245 187V196L230 203L191 196Z" fill="#e8a925"/>
+            <path d="M191 187L206 180L245 187L230 194Z" fill="#fcf434"/>
+            <path d="M230 194V202" fill="none"/>
+            <path d="M201 181V185A7 3 0 0 0 215 185V181M221 185V189A7 3 0 0 0 235 189V185" fill="#f8ca2e"/>
+            <ellipse cx="208" cy="181" rx="7" ry="3" fill="#fff889"/>
+            <ellipse cx="228" cy="185" rx="7" ry="3" fill="#fff889"/>
+        </g>
+        <path d="M90 155L85 180H99L110 155M323 155L334 180H348L343 155" fill="#72477a"/>
+        <rect x="82" y="37" width="270" height="115" rx="25" fill="#9c59d1"/>
+        <path d="M92 84V62Q94 46 112 46H318" stroke="#d3a6f1" stroke-width="5" fill="none"/>
+        <path d="M217 39V114M85 101Q128 78 184 104H257Q298 82 350 101V136H85Z" fill="#7741ab"/>
+        <rect x="71" y="121" width="292" height="40" rx="12" fill="#7941aa"/>
+        <rect x="92" y="108" width="125" height="31" rx="12" fill="#c692ec"/>
+        <rect x="217" y="108" width="125" height="31" rx="12" fill="#c692ec"/>
+        <path d="M106 128H204M229 128H326" stroke="#9c59d1" stroke-width="2"/>
+        <use href="#couch-four" transform="translate(142 84) rotate(-10)"/>
+        <use href="#couch-four" transform="translate(292 84) rotate(10)"/>
+        <g class="couch-pillow">
+            <use href="#couch-cushion" transform="translate(217 84) rotate(-3)" fill="#fcf434"/>
+            <ellipse cx="217" cy="84" rx="11" ry="15" transform="rotate(8 217 84)" fill="none" stroke-width="7" stroke="#532681"/>
+        </g>
+        <path d="M69 146L65 101C62 74 104 71 105 101L110 160H83Q70 160 69 146ZM365 146L369 101C372 74 330 71 329 101L324 160H351Q364 160 365 146Z" fill="#a963d8"/>
+        <path d="M74 104Q73 89 87 89M338 103Q339 89 352 89" fill="none" stroke="#deaff7" stroke-width="5"/>
+        <path d="M116 150H317" stroke="#5c3189" stroke-width="2" stroke-dasharray="4 6"/>
+    </g>
+</svg>

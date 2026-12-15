@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 144 72" shape-rendering="crispEdges" role="img" aria-label="A little paper adventurer reaches a gap in the trail and spots a 404 sign on the other side.">
+    <style>
+        .party-page { animation: party-walk 5s steps(8) infinite }
+        .party-feet { animation: party-step 5s steps(1) infinite }
+        .party-eyes { animation: party-blink 5s steps(1) infinite }
+        .party-question { animation: party-wonder 5s steps(3) infinite }
+        .party-stars { animation: party-twinkle 2.5s steps(2) infinite alternate }
+        @keyframes party-walk {
+            0%, 8%, 92%, 100% { transform: translateX(-12px) }
+            24%, 76% { transform: translateX(0) }
+        }
+        @keyframes party-step {
+            8%, 16%, 76%, 84% { transform: translateY(-1px) }
+            12%, 20%, 80%, 88% { transform: none }
+        }
+        @keyframes party-blink {
+            0%, 36%, 69% { opacity: 1 }
+            34%, 67% { opacity: 0 }
+        }
+        @keyframes party-wonder {
+            0%, 38%, 75%, 100% { opacity: 0; transform: translateY(3px) }
+            44%, 69% { opacity: 1; transform: none }
+        }
+        @keyframes party-twinkle { to { opacity: .3 } }
+        .reduce-motion .party-page * { animation: none }
+        .reduce-motion .party-page, .reduce-motion .party-stars { animation: none }
+        @media (prefers-reduced-motion: reduce) {
+            .party-page, .party-page *, .party-stars { animation: none }
+        }
+    </style>
+    <defs>
+        <clipPath id="party-screen">
+            <path d="M4 0H140V2H142V4H144V68H142V70H140V72H4V70H2V68H0V4H2V2H4Z"/>
+        </clipPath>
+        <path id="party-star" d="M0-2H1V0H3V1H1V3H0V1H-2V0H0Z"/>
+        <g id="party-pine">
+            <path d="M-1 0H1V-5H5V-7H4V-9H3V-11H4V-13H3V-15H2V-18H1V-21H-1V-18H-2V-15H-3V-13H-4V-11H-3V-9H-4V-7H-5V-5H-1Z"/>
+            <path d="M-1-20V-16H-2V-14H-3V-12H-1V-14H0V-20ZM-3-9V-7H-1V-9Z" fill="#bc88ea" opacity=".6"/>
+        </g>
+        <g id="party-ledge">
+            <path fill="#251739" d="M0 53H63V59H61V63H58V67H56V72H0Z"/>
+            <path fill="#64408c" d="M0 57H60V61H56V66H53V72H0Z"/>
+            <path fill="#442867" d="M0 62H7V66H12V69H17V65H22V61H26V65H30V70H37V64H43V62H48V65H51V72H0Z"/>
+            <path fill="#261b3e" d="M0 57H60V59H52V61H46V59H33V62H28V59H17V60H5V59H0Z"/>
+            <path fill="#b47de8" d="M0 53H62V57H52V59H46V57H33V60H28V57H17V58H5V57H0Z"/>
+            <path fill="#f2dafb" d="M0 53H62V55H0Z"/>
+            <path fill="#9460c1" d="M10 63H14V65H10ZM41 68H44V70H41ZM53 62H55V64H53ZM23 61H25V63H23Z"/>
+        </g>
+        <path id="party-four" d="M0 0H2V4H4V1H6V4H7V6H6V9H4V6H0Z"/>
+    </defs>
+    <g clip-path="url(#party-screen)">
+        <path fill="#292042" d="M0 0H144V72H0Z"/>
+        <path fill="#453166" d="M0 25H26V27H59V24H89V26H122V23H144V72H0Z"/>
+        <path fill="#6b4390" d="M0 33H52V35H85V32H144V72H0Z"/>
+        <path fill="#ac6bd4" d="M0 43H144V72H0Z"/>
+        <path fill="#db9de9" d="M0 50H144V72H0Z"/>
+        <path fill="#fcf434" d="M19 6H24V7H21V9H19V15H21V17H26V16H28V14H29V18H27V20H24V21H18V20H16V18H14V15H13V12H14V9H16V7H19Z"/>
+        <g fill="#fff8e8" class="party-stars">
+            <use href="#party-star" x="37" y="16"/>
+            <use href="#party-star" x="88" y="11"/>
+            <use href="#party-star" x="128" y="19"/>
+            <path d="M11 25H13V26H11ZM44 6H45V7H44ZM69 15H70V16H69ZM113 7H115V9H113ZM96 22H97V23H96Z"/>
+        </g>
+        <path fill="#eacafb" d="M6 11H7V12H6ZM32 6H33V7H32ZM49 25H50V26H49ZM76 6H77V7H76ZM104 16H106V17H104ZM136 9H137V10H136Z"/>
+        <path fill="#945cc0" d="M0 38H7V36H10V33H14V31H26V34H32V37H39V39H0ZM76 32H81V30H87V27H96V29H101V31H109V33H76ZM116 24H128V22H132V21H144V26H116Z"/>
+        <path fill="#643e8c" d="M0 46H11V41H29V45H36V47H49V50H57V53H65V56H71V53H76V51H80V47H86V44H93V41H104V37H144V72H0Z"/>
+        <g fill="#493069">
+            <use href="#party-pine" x="31" y="54"/>
+            <use href="#party-pine" x="88" y="60"/>
+            <use href="#party-pine" x="123" y="53"/>
+            <path d="M0 50H37V54H52V56H59V59H66V62H74V64H80V60H87V57H99V52H144V72H0Z"/>
+        </g>
+        <g fill="#241939">
+            <use href="#party-pine" transform="translate(9 57) scale(1.6)"/>
+            <use href="#party-pine" transform="translate(21 56) scale(1.1)"/>
+            <use href="#party-pine" transform="translate(138 57) scale(1.6)"/>
+            <path d="M24 53V49H26V51H29V48H31V53ZM119 53V49H121V51H125V47H127V53Z"/>
+        </g>
+        <use href="#party-ledge"/>
+        <use href="#party-ledge" transform="translate(150 0) scale(-1 1)"/>
+        <!-- Trail marker -->
+        <path fill="#21172f" d="M105 53V29H112V53Z"/>
+        <path fill="#ac77c9" d="M107 53V30H109V53Z"/>
+        <path fill="#21172f" d="M93 24H126V43H93V41H91V39H89V37H87V35H85V32H87V30H89V28H91V26H93Z"/>
+        <path fill="#fcf434" d="M94 26H124V41H94V39H92V37H90V35H88V32H90V30H92V28H94Z"/>
+        <g fill="#241939">
+            <use href="#party-four" x="96" y="29"/>
+            <path fill-rule="evenodd" d="M105 29H112V38H105ZM107 31V36H110V31Z"/>
+            <use href="#party-four" x="114" y="29"/>
+        </g>
+        <g class="party-page">
+            <path fill="#1c122e" d="M43 49H48V53H41V51H43ZM53 49H58V51H60V53H53Z"/>
+            <g class="party-feet">
+                <path fill="#21172f" d="M40 27H55V29H57V31H59V33H61V50H40Z"/>
+                <path fill="#fff" d="M42 29H53V35H59V48H42Z"/>
+                <path fill="#e3ccfc" d="M55 31H57V33H55ZM42 29H44V46H59V48H42Z"/>
+                <path fill="#21172f" d="M48 42H50V43H48ZM55 42H57V43H55Z"/>
+                <path class="party-eyes" fill="#21172f" d="M48 39H50V42H48ZM55 39H57V42H55Z"/>
+                <path fill="#b273de" d="M45 43H48V45H45ZM56 43H59V45H56Z"/>
+                <path fill="#fcf434" d="M42 34H44V46H42Z"/>
+            </g>
+            <path class="party-question" fill="#fcf434" d="M55 11H57V9H63V11H65V16H63V18H61V20H58V16H61V14H62V12H58V14H55ZM58 22H61V25H58Z"/>
+        </g>
+        <path fill="#fcf434" d="M30 46H33V49H30ZM35 49H37V51H35ZM126 45H129V48H126Z"/>
+    </g>
+</svg>
