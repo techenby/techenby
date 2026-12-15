@@ -42,6 +42,7 @@ return [
         public_path('build') => 'build',
         public_path('assets') => 'assets',
         public_path('social-cards') => 'social-cards',
+        public_path('feed.xsl') => 'feed.xsl',
         public_path('favicon.ico') => 'favicon.ico',
         public_path('favicon.svg') => 'favicon.svg',
         public_path('apple-touch-icon.png') => 'apple-touch-icon.png',

@@ -3,10 +3,12 @@
 namespace Tests\Feature;
 
 use App\Support\Lately;
+use DOMDocument;
 use Illuminate\Support\Carbon;
 use PHPUnit\Framework\Attributes\Test;
 use Statamic\Facades\Entry;
 use Tests\TestCase;
+use XSLTProcessor;
 
 class LogFeedTest extends TestCase
 {
@@ -74,6 +76,30 @@ class LogFeedTest extends TestCase
         $this->assertStringContainsString('Tips', (string) $rss->channel->title);
         $this->assertContains('Feed test tip', $titles);
         $this->assertNotContains('Feed test post', $titles);
+    }
+
+    #[Test]
+    public function browsers_render_the_feed_as_a_subscribe_page(): void
+    {
+        $feed = $this->get('/log/tips/feed.xml')
+            ->assertOk()
+            ->assertSee('<?xml-stylesheet href="/feed.xsl" type="text/xsl"?>', false)
+            ->getContent();
+
+        $xml = new DOMDocument;
+        $xml->loadXML($feed);
+
+        $stylesheet = new DOMDocument;
+        $stylesheet->load(public_path('feed.xsl'));
+
+        $processor = new XSLTProcessor;
+        $processor->importStylesheet($stylesheet);
+        $page = $processor->transformToXml($xml);
+
+        $this->assertStringContainsString('Andy Swick’s Log · Tips', $page);
+        $this->assertStringContainsString(route('log.feed.type', 'tips'), $page);
+        $this->assertStringContainsString('<a href="' . url('/log/feed-test-tip') . '">Feed test tip</a>', $page);
+        $this->assertStringContainsString('03 Aug 2026', $page);
     }
 
     #[Test]
