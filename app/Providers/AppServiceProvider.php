@@ -40,14 +40,14 @@ class AppServiceProvider extends ServiceProvider
         // Control panel actions can only call named callbacks, so give them one that opens a link in a new tab.
         Statamic::inlineScript("document.addEventListener('DOMContentLoaded', () => Statamic.\$callbacks.add('openInNewTab', (url) => window.open(url, '_blank', 'noopener')))");
 
-        // Plain Laravel routes aren't crawled by the generator, so list the Log filters, their feeds, and the friends OPML.
+        // Plain Laravel routes aren't crawled by the generator, so list the Log filters, their feeds, the sitemap, and the friends OPML.
         SSG::addUrls(function (): array {
             $types = array_keys(app(Lately::class)->filters());
             $friends = Entry::findByUri('/friends');
 
             return collect($types)
                 ->flatMap(fn (string $type) => ["/log/{$type}", "/log/{$type}/feed.xml"])
-                ->push('/log/feed.xml')
+                ->push('/log/feed.xml', '/sitemap.xml')
                 ->when($friends?->published(), fn ($urls) => $urls->push('/friends.opml'))
                 ->all();
         });
