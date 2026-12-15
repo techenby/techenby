@@ -9,11 +9,7 @@ use Statamic\Facades\Entry;
 
 class SitemapController extends Controller
 {
-    /**
-     * The collections whose entries have pages of their own.
-     *
-     * @var list<string>
-     */
+    /** @var list<string> */
     private const COLLECTIONS = ['pages', Lately::COLLECTION, 'newsletter'];
 
     /**
