@@ -154,6 +154,68 @@ tabs:
                             remove_empty_nodes: true
                             validate:
                               - required
+                    tweet:
+                      display: Tweet
+                      instructions: 'A post from X, Bluesky or Mastodon, typed out instead of screenshotted.'
+                      fields:
+                        -
+                          handle: name
+                          field:
+                            type: text
+                            display: Name
+                            instructions: 'The display name, like "Zuzana".'
+                            width: 50
+                            validate:
+                              - required
+                        -
+                          handle: handle
+                          field:
+                            type: text
+                            display: Handle
+                            instructions: 'With or without the @, like zuzana_kunckova.'
+                            width: 50
+                            validate:
+                              - required
+                        -
+                          handle: text
+                          field:
+                            type: textarea
+                            display: Text
+                            instructions: 'Word for word. A blank line starts a new paragraph; other line breaks are kept.'
+                            validate:
+                              - required
+                        -
+                          handle: quote
+                          field:
+                            type: textarea
+                            display: 'Attached text'
+                            instructions: 'Optional. Text from an attached screenshot or quoted post, shown in an inset box.'
+                        -
+                          handle: url
+                          field:
+                            type: text
+                            display: Link
+                            instructions: 'Optional. The link to the original post.'
+                            width: 50
+                            validate:
+                              - nullable
+                              - url
+                        -
+                          handle: date
+                          field:
+                            type: date
+                            display: Date
+                            instructions: 'Optional. When it was posted.'
+                            width: 50
+                        -
+                          handle: avatar
+                          field:
+                            type: assets
+                            display: Avatar
+                            instructions: 'Optional. Fetched from the link on save for X and Bluesky posts; pick one here to use your own, or clear it to fetch again.'
+                            container: assets
+                            folder: blog/tweet-avatars
+                            max_files: 1
                     screens:
                       display: 'Phone screens'
                       instructions: 'Screenshots shown one at a time in a phone frame, with back and next buttons. Good for how a screen changed.'
