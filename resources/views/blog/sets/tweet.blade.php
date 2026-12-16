@@ -3,6 +3,7 @@
     $handle = ltrim(trim((string) ($handle ?? '')), '@');
     $text = trim((string) ($text ?? ''));
     $quote = trim((string) ($quote ?? ''));
+    $quoteBy = trim((string) ($quote_by ?? ''));
     $url = trim((string) ($url ?? ''));
     $url = preg_match('#^https?://#i', $url) ? $url : null;
     $date = $date ?? null;
@@ -35,6 +36,10 @@
 
             @if ($quote !== '')
                 <div data-tweet-quote class="space-y-2 rounded-xl border border-zinc-200 bg-zinc-50 px-4 py-3 text-[0.9375rem]/6 text-zinc-700 dark:border-white/10 dark:bg-white/5 dark:text-zinc-300">
+                    @if ($quoteBy !== '')
+                        <p class="text-sm/5 font-semibold text-zinc-500 dark:text-zinc-400">{{ $quoteBy }}</p>
+                    @endif
+
                     @foreach ($paragraphs($quote) as $paragraph)
                         <p class="whitespace-pre-line">{{ trim($paragraph) }}</p>
                     @endforeach

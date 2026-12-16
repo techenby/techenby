@@ -191,6 +191,14 @@ tabs:
                             display: 'Attached text'
                             instructions: 'Optional. Text from an attached screenshot or quoted post, shown in an inset box.'
                         -
+                          handle: quote_by
+                          field:
+                            type: text
+                            display: 'Attached text by'
+                            instructions: 'Optional. Shown at the top of the inset box, like "Replying to @stevebauman".'
+                            if:
+                              quote: 'not empty'
+                        -
                           handle: url
                           field:
                             type: text

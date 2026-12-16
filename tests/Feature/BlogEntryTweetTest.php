@@ -131,6 +131,19 @@ class BlogEntryTweetTest extends TestCase
     }
 
     #[Test]
+    public function tweet_labels_its_attached_text_with_who_wrote_it(): void
+    {
+        $html = view('blog.sets.tweet', [
+            'handle' => 'zuzana_kunckova',
+            'text' => 'The reply',
+            'quote' => 'The post being replied to',
+            'quote_by' => 'Replying to @stevebauman',
+        ])->render();
+
+        $this->assertMatchesRegularExpression('/data-tweet-quote.*Replying to @stevebauman.*The post being replied to/s', $html);
+    }
+
+    #[Test]
     public function tweet_does_not_double_the_at_sign_in_its_handle(): void
     {
         $html = view('blog.sets.tweet', ['handle' => '@someone', 'text' => 'Hi'])->render();
