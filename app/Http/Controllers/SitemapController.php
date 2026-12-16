@@ -21,7 +21,7 @@ class SitemapController extends Controller
             ->whereIn('collection', self::COLLECTIONS)
             ->whereStatus('published')
             ->get()
-            ->filter(fn (EntryContract $entry) => filled($entry->url()))
+            ->filter(fn (EntryContract $entry) => filled($entry->url()) && ! $entry->value('unlisted'))
             ->map(fn (EntryContract $entry) => [
                 'loc' => $entry->absoluteUrl(),
                 'lastmod' => $entry->lastModified(),

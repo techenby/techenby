@@ -82,6 +82,7 @@ class Lately
             ->whereIn('blueprint', $entryBlueprints)
             ->whereStatus('published')
             ->get()
+            ->reject(fn (Entry $entry) => (bool) $entry->value('unlisted'))
             ->map(fn (Entry $entry) => $this->item($entry));
 
         $episodes = in_array(self::EPISODE, $blueprints, true)

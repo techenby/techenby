@@ -37,7 +37,7 @@ class BlogSeries
             ->whereStatus('published')
             ->whereTaxonomy("series::{$slug}")
             ->get()
-            ->reject(fn (Entry $part) => $part->id() === $entry->id())
+            ->reject(fn (Entry $part) => $part->id() === $entry->id() || (bool) $part->value('unlisted'))
             ->push($entry)
             ->sortBy(fn (Entry $part) => $part->value('series_part') ?? PHP_INT_MAX)
             ->values();

@@ -36,6 +36,7 @@
     :social-title="$entry->get('title')"
     :social-image="app(App\Support\SocialCard::class)->url($entry)"
     :updated-at="$entry->lastModified()"
+    :noindex="(bool) $entry->get('unlisted')"
 >
     <x-ui.article
         :$entry

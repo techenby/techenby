@@ -35,6 +35,14 @@ class SitemapTest extends TestCase
     }
 
     #[Test]
+    public function unlisted_entries_stay_out_of_the_sitemap(): void
+    {
+        $this->makeLogEntry('sitemap-test-unlisted', published: true, unlisted: true);
+
+        $this->assertNotContains(url('/log/sitemap-test-unlisted'), $this->sitemapLocations());
+    }
+
+    #[Test]
     public function robots_txt_points_to_the_sitemap(): void
     {
         $this->assertStringContainsString('Sitemap: https://techenby.com/sitemap.xml', file_get_contents(public_path('robots.txt')));
@@ -56,7 +64,7 @@ class SitemapTest extends TestCase
         return collect(iterator_to_array($sitemap->url, false))->map(fn ($url) => (string) $url->loc)->all();
     }
 
-    private function makeLogEntry(string $slug, bool $published): void
+    private function makeLogEntry(string $slug, bool $published, bool $unlisted = false): void
     {
         Entry::make()
             ->collection('log')
@@ -64,7 +72,7 @@ class SitemapTest extends TestCase
             ->slug($slug)
             ->published($published)
             ->date(now()->subMinute())
-            ->data(['title' => 'Sitemap test entry'])
+            ->data(['title' => 'Sitemap test entry', 'unlisted' => $unlisted])
             ->save();
     }
 }

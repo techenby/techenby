@@ -80,6 +80,21 @@ class BlogSeriesTest extends TestCase
     }
 
     #[Test]
+    public function unlisted_parts_are_hidden_except_the_current_entry(): void
+    {
+        $this->makeTerm();
+
+        $listed = $this->makeEntry('test-series-listed', 'Listed part', ['series' => 'test-series', 'series_part' => 0]);
+        $this->makeEntry('test-series-other-unlisted', 'Other unlisted', ['series' => 'test-series', 'series_part' => 1, 'unlisted' => true]);
+        $unlisted = $this->makeEntry('test-series-unlisted', 'Current unlisted', ['series' => 'test-series', 'series_part' => 2, 'unlisted' => true]);
+
+        $series = app(BlogSeries::class)->for($unlisted);
+
+        $this->assertSame(['Listed part', 'Current unlisted'], $series['parts']->map->get('title')->all());
+        $this->assertSame($listed->id(), $series['previous']->id());
+    }
+
+    #[Test]
     public function entry_page_shows_the_series_badge_and_parts(): void
     {
         $this->makeTerm();

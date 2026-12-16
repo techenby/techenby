@@ -62,6 +62,18 @@ class LatelyTest extends TestCase
     }
 
     #[Test]
+    public function unlisted_entries_are_left_out(): void
+    {
+        $this->makeEntry('post', 'lately-test-unlisted', ['title' => 'Lately test unlisted', 'unlisted' => true]);
+        $this->makeEntry('post', 'lately-test-listed', ['title' => 'Lately test listed', 'unlisted' => false]);
+
+        $titles = app(Lately::class)->items(['post', 'tip'], limit: null)->pluck('title');
+
+        $this->assertNotContains('Lately test unlisted', $titles);
+        $this->assertContains('Lately test listed', $titles);
+    }
+
+    #[Test]
     public function items_are_newest_first_and_limited(): void
     {
         $this->makeEntry('post', 'lately-test-older', ['title' => 'Older'], date: now()->subMinutes(2));

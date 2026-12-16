@@ -1,4 +1,4 @@
-@props(['title' => null, 'description' => null, 'socialTitle' => null, 'socialImage' => null, 'updatedAt' => null, 'hideEmail' => false, 'rssFeedTitle' => null, 'rssFeedUrl' => null])
+@props(['title' => null, 'description' => null, 'socialTitle' => null, 'socialImage' => null, 'updatedAt' => null, 'hideEmail' => false, 'rssFeedTitle' => null, 'rssFeedUrl' => null, 'noindex' => false])
 
 @php
     use Carbon\CarbonInterface;
@@ -38,6 +38,10 @@
         <meta http-equiv="X-UA-Compatible" content="IE=edge">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>{{ filled($title) ? $title.' · '.config('app.name') : config('app.name') }}</title>
+
+        @if ($noindex)
+            <meta name="robots" content="noindex">
+        @endif
 
         @if (filled($description))
             <meta name="description" content="{{ $description }}">

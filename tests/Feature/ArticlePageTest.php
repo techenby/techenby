@@ -64,6 +64,27 @@ class ArticlePageTest extends TestCase
     }
 
     #[Test]
+    public function an_unlisted_post_still_loads_but_asks_search_engines_not_to_index_it(): void
+    {
+        $this->makeEntry('post', 'article-test-unlisted', ['title' => 'Article test unlisted', 'unlisted' => true]);
+        $this->makeEntry('session', 'article-test-unlisted-session', ['title' => 'Article test unlisted session', 'unlisted' => true]);
+        $this->makeEntry('post', 'article-test-listed', ['title' => 'Article test listed']);
+
+        $this->get('/log/article-test-unlisted')
+            ->assertOk()
+            ->assertSee('Article test unlisted')
+            ->assertSee('<meta name="robots" content="noindex">', false);
+
+        $this->get('/log/article-test-unlisted-session')
+            ->assertOk()
+            ->assertSee('<meta name="robots" content="noindex">', false);
+
+        $this->get('/log/article-test-listed')
+            ->assertOk()
+            ->assertDontSee('name="robots"', false);
+    }
+
+    #[Test]
     public function a_post_in_a_series_shows_the_series_box(): void
     {
         Term::make('article-test-series')

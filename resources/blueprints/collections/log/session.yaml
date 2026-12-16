@@ -276,6 +276,13 @@ tabs:
               localizable: true
               validate: 'max:200'
           -
+            handle: unlisted
+            field:
+              type: toggle
+              display: Unlisted
+              instructions: 'Anyone with the link can read it, but it stays off the Log, feeds, sitemap and series, and asks search engines not to index it.'
+              default: false
+          -
             handle: description
             field:
               type: textarea
